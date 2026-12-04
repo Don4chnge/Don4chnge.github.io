@@ -508,7 +508,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">2nd place · team lead</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi home page: turn digital evidence into real justice" loading="lazy"><span class="tag">Fig. 3 · ubufakazi.onrender.com</span></div>
+              <div class="shot"><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi home page: One syndicate. Many dockets. One investigation." loading="lazy"><span class="tag">Fig. 3 · ubufakazi.onrender.com</span></div>
             </figure>
           </a>
 
@@ -913,6 +913,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
       <li><b>Ubufakazi 2.0 backend (my part):</b> a Telegram reporting bot with a quick-exit at every step and a FastAPI server on Render with Neon Postgres, server-side HMAC keys and RFC 3161 trusted timestamps.</li>
       <li><b>Investigator console:</b> password plus two-factor sign-in, CSRF protection, station isolation (officers see only their own station’s reports) and a hash-chained audit log that detects tampering.</li>
       <li><b>Security by default:</b> strict Content Security Policy, no third-party scripts or trackers, and all user text rendered with <span class="mono">textContent</span> so a malicious chat can’t inject code.</li>
+      <li><b>Redesigned interface (Dec 2026):</b> a warm charcoal “Bold South African” theme with sunrise orange, gold and green accents and a beadwork stripe. The fonts are self-hosted, so pages still make no outside requests under the strict Content Security Policy.</li>
       <li><b>Follows forensic practice:</b> the four NIST SP 800-86 stages (collection, examination, analysis, reporting), from a victim's phone to a linked syndicate case.</li>
       <li><b>For banks:</b> signed alerts on mule accounts with per-bank HMAC keys and a 5-minute replay window, plus a check before a customer pays a new beneficiary. One report alone never blocks an account, and banks see risk levels and counts, never names or chats.</li>
       <li><b>Hardened:</b> Argon2id passwords and account lockout, prompt-injection scanning on AI readings (which stay "unverified" until checked), OWASP Top 10:2025 mapping with live self-checks, and POPIA-minded data handling.</li>
@@ -924,8 +925,8 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
     <h2 id="u-res">Results and evidence</h2>
     <div class="figs">
       <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/ubufakazi-case-file.webp" data-cap="Fig. U1 · A case file: victim #7 linked to six earlier reports."><img src="assets/img/ubufakazi-case-file.webp" width="1440" height="860" alt="Ubufakazi case file showing victim number 7 linked to six earlier reports" loading="lazy"></button><figcaption><b>Fig. U1</b> A generated case file. The victim is linked to six earlier reports through the same bank account.</figcaption></figure>
-      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/ubufakazi-network.webp" data-cap="Fig. U2 · Scam fingerprint network in the investigator dashboard."><img src="assets/img/ubufakazi-network.webp" width="1440" height="1400" alt="Investigator dashboard showing a network graph of linked scam reports" loading="lazy" style="aspect-ratio:16/12;object-fit:cover;object-position:top"></button><figcaption><b>Fig. U2</b> The investigator console’s scam network. Every lead states why it was linked.</figcaption></figure>
-      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/ubufakazi-home.webp" data-cap="Fig. U3 · Ubufakazi 2.0 home page."><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi 2.0 home page with a globe and evidence panels" loading="lazy" style="aspect-ratio:16/12;object-fit:cover;object-position:top left"></button><figcaption><b>Fig. U3</b> The 2.0 home page, with live counts from the demo database.</figcaption></figure>
+      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/ubufakazi-network.webp" data-cap="Fig. U2 · Scam fingerprint network in the redesigned investigator console."><img src="assets/img/ubufakazi-network.webp" width="1440" height="1850" alt="Redesigned investigator console showing four linked scam networks and a network graph of reports" loading="lazy" style="aspect-ratio:16/12;object-fit:cover;object-position:50% 92%"></button><figcaption><b>Fig. U2</b> The investigator console’s scam network. Every lead states why it was linked.</figcaption></figure>
+      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/ubufakazi-home.webp" data-cap="Fig. U3 · The redesigned Ubufakazi 2.0 home page: one syndicate, many dockets, one investigation."><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi 2.0 home page in a warm charcoal theme: One syndicate. Many dockets. One investigation, beside a globe and evidence panels" loading="lazy" style="aspect-ratio:16/12;object-fit:cover;object-position:top left"></button><figcaption><b>Fig. U3</b> The redesigned 2.0 home page, with live counts from the demo database.</figcaption></figure>
     </div>
     <p class="label" style="margin:3rem 0 1rem">From the HackSecure 2026 pitch</p>
     <div class="figs deck">
@@ -1269,7 +1270,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
 </article>
 
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate.</span><span>Last updated 20 November 2026</span></div></footer>
+<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate.</span><span>Last updated 4 December 2026</span></div></footer>
 <script>
 (() => {
 "use strict";
