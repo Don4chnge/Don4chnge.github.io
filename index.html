@@ -27,7 +27,7 @@
   --paper:#F3F1EC;                    /* plate behind light-background figures */
   --focus:#3DFF8F;
   /* project accents */
-  --c-valorian:#3DFF8F; --c-ubufakazi:#2EE6D6; --c-hcw:#FFB547; --c-ls:#FF7A66; --c-stokvel:#C6E66B;
+  --c-valorian:#3DFF8F; --c-ubufakazi:#2EE6D6; --c-hcw:#FFB547; --c-ls:#FF7A66; --c-stokvel:#C6E66B; --c-scc:#B9A2FF;
   /* type */
   --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
   --f-text:"Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -226,6 +226,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @media (hover:hover) and (pointer:fine){.plate:hover{border-color:var(--muted)}}
 .plate img{aspect-ratio:1.9/1;object-fit:cover;object-position:center;background:var(--paper)}
 .plate.award img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+.plate.photo{grid-column:1/-1}
+.plate.photo img{aspect-ratio:906/683;object-position:center}
 .plates.certs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s4)}
 .plates.certs .plate span{padding:.55rem .6rem}
 .figs.deck{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -426,7 +428,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
 <div data-view="home">
   <section class="hero wrap" id="top" aria-labelledby="hero-name">
     <div class="nb">
-      <p class="margin" aria-label="Notebook entry details"><b>Entry 001</b>Johannesburg, ZA<br>Updated 30·10·2026<br><br>Subject: data science,<br>ML systems, evidence<br><br>Status: final year,<br>BSc IT Data Science</p>
+      <p class="margin" aria-label="Notebook entry details"><b>Entry 001</b>Johannesburg, ZA<br>Updated 11·12·2026<br><br>Subject: data science,<br>ML systems, evidence<br><br>Status: final year,<br>BSc IT Data Science</p>
       <div class="main">
         <div class="hero-grid">
           <div>
@@ -460,7 +462,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
             <p class="scope-note" id="scope-note" data-state="ok" role="status" aria-live="polite">MONITOR: STABLE<br>PSI 0.008 · DriftScore 100</p>
           </div>
           <dl class="readouts">
-            <div><dt>Systems shipped</dt><dd>5<small>4 with live demos</small></dd></div>
+            <div><dt>Systems shipped</dt><dd>6<small>5 with live demos</small></dd></div>
             <div><dt>Tests passing</dt><dd class="g">182/182<small>Valorian, Python 3.10–3.12</small></dd></div>
             <div><dt>Forecast ROC-AUC</dt><dd>0.88<small>unseen 2021 election</small></dd></div>
             <div><dt>Languages parsed</dt><dd>5<small>Ubufakazi statements</small></dd></div>
@@ -473,13 +475,29 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
 
   <section class="section wrap" id="systems" aria-labelledby="systems-title">
     <div class="nb">
-      <p class="margin"><b>§ 1 · Systems</b>5 entries<br>2025–2026<br><br>Each opens a full<br>dossier: purpose,<br>how to use it,<br>architecture,<br>evidence.</p>
+      <p class="margin"><b>§ 1 · Systems</b>6 entries<br>2025–2026<br><br>Each opens a full<br>dossier: purpose,<br>how to use it,<br>architecture,<br>evidence.</p>
       <div class="main">
         <div class="section-head">
           <h2 class="section-title" id="systems-title">The experiment log</h2>
-          <p class="section-intro">Five systems. Four are built on real South African data; the newest is a working prototype on synthetic data. Each started as a question, and the answer had to survive testing. One of the hypotheses didn’t, and that’s in here too.</p>
+          <p class="section-intro">Six systems, built on real South African data wherever it exists, and labelled clearly where it is synthetic or simulated. Each started as a question, and the answer had to survive testing. One of the hypotheses didn’t, and that’s in here too.</p>
         </div>
         <div class="log">
+          <a class="entry" href="#safe-campus-certificate" style="--c:var(--c-scc)">
+            <div>
+              <div class="entry-meta"><span class="label">EXP-06 · Dec 2026</span><span class="label" style="color:var(--warn)">1st place · DIRISA Datathon 2026</span><span class="label live"><span class="dot" aria-hidden="true"></span>Policy &amp; insurance</span></div>
+              <h3 class="entry-title">Safe Campus Certificate</h3>
+              <p class="entry-plain">A certificate that rewards universities and TVET colleges where student protest stays peaceful, built for Sasria, the state riot insurer.</p>
+              <dl class="entry-hr">
+                <div><dt>Hypothesis</dt><dd>We can predict which student protest turns violent.</dd></div>
+                <div><dt>Result</dt><dd>Rejected (p = 0.41), so we rewarded prevention instead. 1st place in the Technical Challenge; Sasria would save about 13.6% after the rebate (simulated data).</dd></div>
+              </dl>
+              <div class="entry-foot"><span class="chip">1st place · team lead</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
+            </div>
+            <figure class="entry-fig">
+              <div class="shot"><img src="assets/img/scc-campus.webp" width="1600" height="1000" alt="Safe Campus Certificate demo: Soweto Campus with damage below its luck range and a certified stamp" loading="lazy"><span class="tag">Fig. 2 · live demo, simulated Sasria data</span></div>
+            </figure>
+          </a>
+
           <a class="entry" href="#valorian" style="--c:var(--c-valorian)">
             <div>
               <div class="entry-meta"><span class="label">EXP-01 · 2026</span><span class="label live"><span class="dot" aria-hidden="true"></span>ML monitoring</span></div>
@@ -492,7 +510,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">Confirmed</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/valorian-dashboard.webp" width="1440" height="900" alt="Valorian dashboard headline: The model got worse, and the inputs don’t show it, above a strip of three health checks for six monthly batches" loading="lazy"><span class="tag">Fig. 2 · live Streamlit dashboard</span></div>
+              <div class="shot"><img src="assets/img/valorian-dashboard.webp" width="1440" height="900" alt="Valorian dashboard headline: The model got worse, and the inputs don’t show it, above a strip of three health checks for six monthly batches" loading="lazy"><span class="tag">Fig. 3 · live Streamlit dashboard</span></div>
             </figure>
           </a>
 
@@ -508,7 +526,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">2nd place · team lead</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi home page: One syndicate. Many dockets. One investigation." loading="lazy"><span class="tag">Fig. 3 · ubufakazi.onrender.com</span></div>
+              <div class="shot"><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi home page: One syndicate. Many dockets. One investigation." loading="lazy"><span class="tag">Fig. 4 · ubufakazi.onrender.com</span></div>
             </figure>
           </a>
 
@@ -524,7 +542,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">Rejected → pivoted</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/hcw-forecast.webp" width="1440" height="900" alt="Hung Council Watch dashboard: map of municipal hung-council risk, 77 councils expected to be hung" loading="lazy"><span class="tag">Fig. 4 · public D3 dashboard</span></div>
+              <div class="shot"><img src="assets/img/hcw-forecast.webp" width="1440" height="900" alt="Hung Council Watch dashboard: map of municipal hung-council risk, 77 councils expected to be hung" loading="lazy"><span class="tag">Fig. 5 · public D3 dashboard</span></div>
             </figure>
           </a>
 
@@ -540,7 +558,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">Confirmed</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/ls-powerbi.webp" width="1153" height="644" alt="Power BI dashboard: worst month 3,213 MW, 49 months analysed, load shedding against retail growth" loading="lazy"><span class="tag">Fig. 5 · Power BI dashboard</span></div>
+              <div class="shot"><img src="assets/img/ls-powerbi.webp" width="1153" height="644" alt="Power BI dashboard: worst month 3,213 MW, 49 months analysed, load shedding against retail growth" loading="lazy"><span class="tag">Fig. 6 · Power BI dashboard</span></div>
             </figure>
           </a>
           <a class="entry" href="#stokvel-credit-passport" style="--c:var(--c-stokvel)">
@@ -555,7 +573,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">Prototype · live demo</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/stokvel-member.webp" width="1440" height="860" alt="Stokvel Credit Passport member overview with a reliability index of 77 out of 100" loading="lazy"><span class="tag">Fig. 6 · live demo, synthetic data</span></div>
+              <div class="shot"><img src="assets/img/stokvel-member.webp" width="1440" height="860" alt="Stokvel Credit Passport member overview with a reliability index of 77 out of 100" loading="lazy"><span class="tag">Fig. 7 · live demo, synthetic data</span></div>
             </figure>
           </a>
         </div>
@@ -572,9 +590,9 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
           <p class="section-intro">No skill bars. Each line lists the tools and where you can see them used.</p>
         </div>
         <div class="methods">
-          <div class="method"><h3>Machine learning</h3><p class="tools">scikit-learn, XGBoost, KMeans, logistic regression, random forests, feature engineering, time-ordered validation, model monitoring</p><p class="proof">Proof: <a href="#hung-council-watch">Hung Council Watch</a>, <a href="#valorian">Valorian</a></p></div>
-          <div class="method"><h3>Statistics</h3><p class="tools">Hypothesis and permutation testing, PSI, Kolmogorov–Smirnov, chi-square, OLS, distributed-lag and fixed-effects regression, confidence intervals</p><p class="proof">Proof: <a href="#load-shedding">Load Shedding</a>, <a href="#valorian">Valorian</a></p></div>
-          <div class="method"><h3>Languages</h3><p class="tools">Python, R, SQL, JavaScript, TypeScript</p><p class="proof">Proof: all five systems</p></div>
+          <div class="method"><h3>Machine learning</h3><p class="tools">scikit-learn, XGBoost, KMeans, logistic regression, random forests, feature engineering, time-ordered validation, model monitoring</p><p class="proof">Proof: <a href="#safe-campus-certificate">Safe Campus Certificate</a> (1st, DIRISA Datathon), <a href="#hung-council-watch">Hung Council Watch</a>, <a href="#valorian">Valorian</a></p></div>
+          <div class="method"><h3>Statistics</h3><p class="tools">Hypothesis and permutation testing, PSI, Kolmogorov–Smirnov, chi-square, OLS, distributed-lag and fixed-effects regression, confidence intervals</p><p class="proof">Proof: <a href="#safe-campus-certificate">Safe Campus Certificate</a>, <a href="#load-shedding">Load Shedding</a>, <a href="#valorian">Valorian</a></p></div>
+          <div class="method"><h3>Languages</h3><p class="tools">Python, R, SQL, JavaScript, TypeScript</p><p class="proof">Proof: all six systems</p></div>
           <div class="method"><h3>Data engineering</h3><p class="tools">pandas, NumPy, SQLite, Postgres, reproducible pipelines from raw institutional data, Microsoft Fabric</p><p class="proof">Proof: <a href="#hung-council-watch">Hung Council Watch</a>, <a href="#stokvel-credit-passport">Stokvel Credit Passport</a> · Fabric Data Engineer certification</p></div>
           <div class="method"><h3>Visualisation</h3><p class="tools">D3.js, Streamlit, Power BI, Tableau, Matplotlib, Excel</p><p class="proof">Proof: <a href="#hung-council-watch">D3 dashboard</a>, <a href="#valorian">Streamlit</a>, <a href="#load-shedding">Power BI</a></p></div>
           <div class="method"><h3>Software engineering</h3><p class="tools">Git and GitHub, GitHub Actions CI, pytest, Playwright, FastAPI, Next.js and React, database migrations, Netlify and Render deployment, object-oriented design</p><p class="proof">Proof: <a href="#stokvel-credit-passport">263-test suite</a>, <a href="#valorian">182-test suite</a>, <a href="#ubufakazi">Ubufakazi</a></p></div>
@@ -595,6 +613,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
         </div>
         <div class="record-grid">
           <ol class="timeline">
+            <li><time datetime="2026-12-10">10 Dec 2026</time><div><h3>1st place, Technical Challenge, DIRISA Student Datathon Challenge 2026 <span class="k">Team lead</span></h3><p>Sasria challenge on student protest dynamics, hosted by NICIS and DIRISA. Led Team Eduvators (EDUVOS) to first place and a R30,000 prize with the <a class="link" href="#safe-campus-certificate">Safe Campus Certificate</a>.</p></div></li>
             <li><time datetime="2026-11-16">16 Nov 2026</time><div><h3>Top Achiever Awards, Blocks 2 and 3 2026, EDUVOS <span class="k">Final year</span></h3><p>Two Certificates of Achievement, one for each teaching block, for outstanding academic achievement as a Top Achiever, BSc IT: Data Science.</p></div></li>
             <li><time datetime="2026-10">Oct 2026</time><div><h3>2nd place, HackSecure 2026 (CyberM8) <span class="k">Team lead</span></h3><p>Track 4, Digital Forensics Lite. Led Team CyberThreat to build and ship <a class="link" href="#ubufakazi">Ubufakazi</a>, a live digital forensics platform for scam victims.</p></div></li>
             <li><time datetime="2026-08-04">4 Aug 2026</time><div><h3>Microsoft Certified: Fabric Data Engineer Associate</h3><p>Credential BA0B5380FE62A52B · <a class="v" href="https://learn.microsoft.com/en-us/users/thabangmanyama-6359/credentials/certification/fabric-data-engineer-associate?tab=credentials-tab" target="_blank" rel="noopener">verify ↗</a></p></div></li>
@@ -610,15 +629,16 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
           </ol>
           <div>
             <div class="plates awards">
-              <button class="plate award" type="button" data-lightbox="assets/img/hacksecure-2nd-place.webp" data-cap="Fig. 7 · 2nd place at HackSecure 2026, Team CyberThreat: Thabang Manyama (lead), Amani Tondi, Shaun Matlou"><img src="assets/img/hacksecure-2nd-place.webp" width="1000" height="1250" alt="Slide announcing 2nd place at HackSecure 2026 for Team CyberThreat" loading="lazy"><span><b>Fig. 7 · 2nd place, HackSecure</b>Oct 2026</span></button>
-              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-2025.webp" data-paper data-cap="Fig. 8 · EDUVOS Academic Top Achiever 2025 certificate, dated 26 June 2026"><img src="assets/img/cert-top-achiever-2025.webp" width="900" height="1334" alt="EDUVOS 2025 Academic Top Achiever certificate awarded to Thabang Manyama" loading="lazy"><span><b>Fig. 8 · Top Achiever 2025</b>EDUVOS · 26 Jun 2026</span></button>
-              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block2-2026.webp" data-paper data-cap="Fig. 9 · EDUVOS Top Achiever Award, Block 2 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block2-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 2 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 9 · Top Achiever, Block 2</b>EDUVOS · 16 Nov 2026</span></button>
-              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block3-2026.webp" data-paper data-cap="Fig. 10 · EDUVOS Top Achiever Award, Block 3 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block3-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 3 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 10 · Top Achiever, Block 3</b>EDUVOS · 16 Nov 2026</span></button>
+              <button class="plate award photo" type="button" data-lightbox="assets/img/dirisa-1st-place-2026.webp" data-cap="Fig. 8 · 1st place, Technical Challenge, DIRISA Student Datathon Challenge 2026: Team Eduvators, EDUVOS"><img src="assets/img/dirisa-1st-place-2026.webp" width="906" height="683" alt="Team Eduvators on stage with a R30,000 cheque for 1st place in the Technical Challenge, DIRISA Student Datathon Challenge 2026" loading="lazy"><span><b>Fig. 8 · 1st place, DIRISA Student Datathon 2026</b>Technical Challenge · 10 Dec 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/hacksecure-2nd-place.webp" data-cap="Fig. 9 · 2nd place at HackSecure 2026, Team CyberThreat: Thabang Manyama (lead), Amani Tondi, Shaun Matlou"><img src="assets/img/hacksecure-2nd-place.webp" width="1000" height="1250" alt="Slide announcing 2nd place at HackSecure 2026 for Team CyberThreat" loading="lazy"><span><b>Fig. 9 · 2nd place, HackSecure</b>Oct 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-2025.webp" data-paper data-cap="Fig. 10 · EDUVOS Academic Top Achiever 2025 certificate, dated 26 June 2026"><img src="assets/img/cert-top-achiever-2025.webp" width="900" height="1334" alt="EDUVOS 2025 Academic Top Achiever certificate awarded to Thabang Manyama" loading="lazy"><span><b>Fig. 10 · Top Achiever 2025</b>EDUVOS · 26 Jun 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block2-2026.webp" data-paper data-cap="Fig. 11 · EDUVOS Top Achiever Award, Block 2 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block2-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 2 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 11 · Top Achiever, Block 2</b>EDUVOS · 16 Nov 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block3-2026.webp" data-paper data-cap="Fig. 12 · EDUVOS Top Achiever Award, Block 3 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block3-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 3 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 12 · Top Achiever, Block 3</b>EDUVOS · 16 Nov 2026</span></button>
             </div>
             <div class="plates certs">
-              <button class="plate" type="button" data-lightbox="assets/img/cert-fabric.webp" data-cap="Fig. 11 · Microsoft Certified: Fabric Data Engineer Associate, earned 4 August 2026"><img src="assets/img/cert-fabric.webp" width="1000" height="528" alt="Microsoft certificate: Fabric Data Engineer Associate" loading="lazy"><span><b>Fig. 11 · Fabric</b>Microsoft · 4 Aug 2026</span></button>
-              <button class="plate" type="button" data-lightbox="assets/img/cert-powerbi.webp" data-cap="Fig. 12 · Microsoft Certified: Power BI Data Analyst Associate, earned 24 April 2026"><img src="assets/img/cert-powerbi.webp" width="1000" height="528" alt="Microsoft certificate: Power BI Data Analyst Associate" loading="lazy"><span><b>Fig. 12 · Power BI</b>Microsoft · 24 Apr 2026</span></button>
-              <button class="plate" type="button" data-lightbox="assets/img/cert-azure-ds.webp" data-cap="Fig. 13 · Microsoft Certified: Azure Data Scientist Associate, earned 14 April 2026"><img src="assets/img/cert-azure-ds.webp" width="1000" height="528" alt="Microsoft certificate: Azure Data Scientist Associate" loading="lazy"><span><b>Fig. 13 · Azure DS</b>Microsoft · 14 Apr 2026</span></button>
+              <button class="plate" type="button" data-lightbox="assets/img/cert-fabric.webp" data-cap="Fig. 13 · Microsoft Certified: Fabric Data Engineer Associate, earned 4 August 2026"><img src="assets/img/cert-fabric.webp" width="1000" height="528" alt="Microsoft certificate: Fabric Data Engineer Associate" loading="lazy"><span><b>Fig. 13 · Fabric</b>Microsoft · 4 Aug 2026</span></button>
+              <button class="plate" type="button" data-lightbox="assets/img/cert-powerbi.webp" data-cap="Fig. 14 · Microsoft Certified: Power BI Data Analyst Associate, earned 24 April 2026"><img src="assets/img/cert-powerbi.webp" width="1000" height="528" alt="Microsoft certificate: Power BI Data Analyst Associate" loading="lazy"><span><b>Fig. 14 · Power BI</b>Microsoft · 24 Apr 2026</span></button>
+              <button class="plate" type="button" data-lightbox="assets/img/cert-azure-ds.webp" data-cap="Fig. 15 · Microsoft Certified: Azure Data Scientist Associate, earned 14 April 2026"><img src="assets/img/cert-azure-ds.webp" width="1000" height="528" alt="Microsoft certificate: Azure Data Scientist Associate" loading="lazy"><span><b>Fig. 15 · Azure DS</b>Microsoft · 14 Apr 2026</span></button>
             </div>
             <div class="distinctions">
               <p class="label">14 module distinctions · by year</p>
@@ -1265,11 +1285,135 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
     <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL (Neon)</li><li>Alembic</li><li>pytest</li><li>Vitest</li><li>Playwright</li><li>GitHub Actions</li><li>Netlify</li><li>Render</li></ul>
   </div></section>
 
+  <a class="next" href="#safe-campus-certificate" style="--n:var(--c-scc)"><span class="label">Next system · EXP-06</span><strong>Safe Campus Certificate</strong><span class="arrow" aria-hidden="true" style="font-size:2rem">→</span></a>
+</article>
+
+<article class="dossier wrap" data-view="safe-campus-certificate" id="safe-campus-certificate" style="--c:var(--c-scc)" aria-labelledby="c-title">
+  <header class="d-head">
+    <a class="back" href="#systems" data-back><span class="arrow" aria-hidden="true">←</span> All systems</a>
+    <div class="nb">
+      <p class="margin"><b>EXP-06</b>Policy &amp; insurance<br>Dec 2026<br><br>Status:<br>1st place,<br>DIRISA Datathon</p>
+      <div class="main">
+        <p class="label" style="color:var(--warn);margin-bottom:1rem">1st place · Technical Challenge · DIRISA Student Datathon Challenge 2026</p>
+        <h1 class="d-title" id="c-title">Safe Campus Certificate</h1>
+        <p class="d-sub">Rewarding the campuses where student protest stays peaceful. Our answer to Sasria’s challenge on student protest in South Africa, and the entry that won first place.</p>
+        <div class="d-actions">
+          <a class="btn primary" href="https://don4chnge.github.io/safe-campus-certificate/demo/" target="_blank" rel="noopener">Open the live demo ↗</a>
+          <a class="btn" href="https://github.com/Don4chnge/safe-campus-certificate" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        </div>
+        <dl class="d-facts">
+          <div><dt>My role</dt><dd>Team lead of four (Team Eduvators, EDUVOS). I kept the repository, built Model 3, the group rebate and the live demo, and presented them to the judges</dd></div>
+          <div><dt>Challenge</dt><dd>Sasria: understanding student protest dynamics in South Africa. NICIS and DIRISA, December 2026</dd></div>
+          <div><dt>Data</dt><dd>855 real ISS protest reports and 47 real student protests we coded from news, plus five simulated Sasria datasets supplied for the challenge</dd></div>
+          <div><dt>Delivered</dt><dd>Four notebooks, three models, a live demo, an 18-slide deck and a final report, in five submissions over four days</dd></div>
+        </dl>
+        <div class="d-results" style="--n:4">
+          <div><b>1st</b><span>place in the Technical Challenge, with a R30,000 prize</span></div>
+          <div><b>81%</b><span>of 171 unseen protest reports labelled correctly (ROC-AUC 0.88)</span></div>
+          <div><b>R14.0m</b><span>average error per campus for Model 3, against R19.2m for a simple baseline</span></div>
+          <div><b>13.6%</b><span>net saving for Sasria after paying the rebate (simulated data)</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="d-sec nb" aria-labelledby="c-why"><p class="margin"><b>01</b>Why we built it</p><div class="main">
+    <h2 id="c-why">Why we built it</h2>
+    <div class="prose">
+      <p>Students in South Africa protest every year, mostly about money, and most protests stay peaceful. When a protest does turn violent, Sasria, the state insurer for riot damage, pays for the repairs: 582 university claims worth about <strong>R1.34 billion</strong> between 2011/12 and 2025/26. Every rand spent on repairs is a rand that leaves education.</p>
+      <p>Sasria’s 2026 policy asks universities and colleges for “Additional Risk Mitigation Measures”, but never says what those are. We set out to define them from evidence, in a way that rewards prevention without ever punishing students for protesting.</p>
+    </div>
+    <div class="callout"><p>We tried to predict which single protest turns violent, and the data said we couldn’t. So we stopped predicting and started rewarding the things that keep protest peaceful.</p></div>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="c-plain"><p class="margin"><b>02</b>In plain English</p><div class="main">
+    <h2 id="c-plain">What it does, in plain English</h2>
+    <ol class="steps">
+      <li><p><b>A campus earns the certificate with five measures</b>, each taken from a finding in our data: answer complaints within 14 days, offer mediation before a protest, publish NSFAS and fee payment dates, run fair SRC elections with named march leaders and trained marshals, and talk about the cost of damage at registration.</p></li>
+      <li><p><b>Every campus gets a fair damage target.</b> Model 3 works out how much damage a campus like this one normally has, using only things it cannot control: student numbers, funding delays, poverty and the value of its buildings.</p></li>
+      <li><p><b>Sasria judges the group, not one campus.</b> Over three years, one campus’s damage is mostly luck. Forty campuses together are not.</p></li>
+      <li><p><b>The saving is shared.</b> If the certified group claims less than its target, 25% of the saving goes into a fund the SRC and management run together. Sasria keeps the rest.</p></li>
+      <li><p><b>The right to protest is protected.</b> The certificate counts damage, never protest. The SRC co-signs it, and a twice-yearly student survey checks that students still feel free to protest.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="c-try"><p class="margin"><b>03</b>Try it yourself</p><div class="main">
+    <h2 id="c-try">Try it yourself</h2>
+    <div class="bench" data-demo="scc">
+      <div class="bench-bar"><p class="label live"><span class="dot" aria-hidden="true"></span>Why judge a group · campuses judged together</p>
+        <div class="seg" role="group" aria-label="Number of campuses judged together"><button type="button" aria-pressed="true" data-set="1">1</button><button type="button" aria-pressed="false" data-set="5">5</button><button type="button" aria-pressed="false" data-set="10">10</button><button type="button" aria-pressed="false" data-set="20">20</button><button type="button" aria-pressed="false" data-set="40">40</button><button type="button" aria-pressed="false" data-set="120">120</button></div></div>
+      <div class="bench-body"><div class="chart-host"></div><div class="readout-row" aria-live="polite"></div></div>
+    </div>
+    <p class="label" style="margin:2.5rem 0 1rem">Use the live demo</p>
+    <ol class="steps">
+      <li><p>Open the <a class="link" href="https://don4chnge.github.io/safe-campus-certificate/demo/" target="_blank" rel="noopener">live demo</a>. It runs in your browser; nothing to install or sign in to.</p></li>
+      <li><p><b>Check a campus:</b> pick a campus. The green band is its luck range, and the diamond is the damage it actually had. A diamond below the band earns the certificate stamp.</p></li>
+      <li><p><b>Group rebate:</b> move the slider to set the rebate share, and watch how much goes to the campuses and how much Sasria keeps.</p></li>
+      <li><p><b>Freedom check:</b> paste any protest report, or pick an example. Model 1 reads it live and shows which words pushed it towards “violent” or “peaceful”.</p></li>
+      <li><p><b>Who pays?</b> shows real damage figures, and how many months of NSFAS allowances each one would have paid for.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="c-arch"><p class="margin"><b>04</b>Architecture</p><div class="main">
+    <h2 id="c-arch">Architecture</h2>
+    <p class="section-intro" style="font-size:var(--step-0)">How the parts fit together. Select any box to see what it does in plain words.</p>
+  </div>
+  <div class="arch" data-arch="scc"></div></section>
+
+  <section class="d-sec nb" aria-labelledby="c-how"><p class="margin"><b>05</b>Technical<br>implementation</p><div class="main">
+    <h2 id="c-how">How it works</h2>
+    <ul class="bullets">
+      <li><b>Real data first, and labelled when it isn’t:</b> 47 student protests from 2015 to 2026, each coded from news and official statements with a source link per row. On 7 December we rechecked every figure and event in the report. The five Sasria datasets are simulated by the organisers, so every chart from them says so.</li>
+      <li><b>Cleaning you can audit:</b> 21 duplicate or contradictory ISS reports removed, each one logged with its reason. The grievances file (about 237 MB) is kept compressed so every notebook runs from a fresh clone.</li>
+      <li><b>Model 1, report labeller:</b> TF-IDF and logistic regression on 855 real ISS protest reports. Locked 20% test set and 5-fold cross-validation, split by report text so near-copies can’t leak between training and testing.</li>
+      <li><b>Model 2, escalation:</b> regularised logistic regression on 47 protests, tested with leave-one-out and a permutation test. It found no reliable way to predict which protest turns violent (ROC-AUC 0.56, p = 0.41), and we reported that instead of hiding it.</li>
+      <li><b>Model 3, expected damage:</b> a two-part GLM, a Poisson model for how many claims times a Gamma model for how big, using only risks the campus cannot control. Trained on 2012/13 to 2021/22, tested on four locked years, compared with four other models and checked with a campus bootstrap.</li>
+      <li><b>Luck ranges:</b> each campus gets a band covering 8 in 10 normal three-year periods. On the test years, 73% of campuses landed inside it, close to the 80% it was built for.</li>
+      <li><b>Live demo:</b> one HTML page with five tabs. Model 1’s word weights are exported to JSON and run inside the browser; the other tabs read results exported from the notebooks.</li>
+    </ul>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="c-res"><p class="margin"><b>06</b>Results and<br>evidence</p><div class="main">
+    <h2 id="c-res">Results and evidence</h2>
+    <ul class="bullets">
+      <li><b>Unanswered complaints:</b> when students repeated a complaint five times or more, 30% of protests caused damage, against 14% when nobody had to repeat it (simulated Sasria data).</li>
+      <li><b>Late money:</b> 17 of 47 real protests began in February, at registration, against 8% for an even spread (p &lt; 0.001). NSFAS failures started 53% of TVET protests.</li>
+      <li><b>Unclear leadership:</b> of 22 real protests led by the SRC or a known student organisation, 4 reached damage or arson (18%). Of 25 with unclear or disputed leadership, 10 did (40%). The sample is small, so we read it as a signal, not proof.</li>
+    </ul>
+    <div class="tbl-wrap" style="margin-top:2rem"><table>
+      <caption class="vh">The three models and how they were tested</caption>
+      <thead><tr><th>Model</th><th>Job in the certificate</th><th>Tested with</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Report labeller</td><td>Reads protest reports per campus</td><td>Locked test set of 171 reports + 5-fold CV</td><td class="band healthy">81% accuracy, ROC-AUC 0.88 (guessing: 55%)</td></tr>
+        <tr><td>2 · Escalation</td><td>Shows which causes the measures target</td><td>Leave-one-out + permutation test</td><td class="band watch">ROC-AUC 0.56, p = 0.41: no reliable prediction</td></tr>
+        <tr class="hl"><td>3 · Expected damage</td><td>Sets each campus’s fair damage target</td><td>Four locked test years, five candidate models, bootstrap</td><td class="band healthy">Lowest error: R14.0m vs R19.2m baseline; ranking 0.58 vs 0.29</td></tr>
+      </tbody></table></div>
+    <ul class="bullets" style="margin-top:2rem">
+      <li><b>The check that matters:</b> campuses that engaged students most claimed 82% of their expected damage; those that engaged least claimed 124%.</li>
+      <li><b>The business case:</b> the 40 most engaged campuses claimed 64% of expected damage and the other 80 claimed 132%, a gap worth about R790 million over three years. A 25% rebate pays about R198 million into SRC and management funds. If every campus engaged like the top third, Sasria would still save about R723 million, 13.6% of claims, after paying rebates.</li>
+    </ul>
+    <div class="figs" style="margin-top:2.5rem">
+      <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/scc-campus.webp" data-cap="Fig. C1 · Check a campus: UJ Soweto Campus, expected R129m, actual R31.8m, certificate stamp awarded. Sasria data, simulated."><img src="assets/img/scc-campus.webp" width="1600" height="1000" alt="Demo tab Check a campus: Soweto Campus with actual damage R31.8m below its luck range and expected damage of R129m, and a certified stamp" loading="lazy"></button><figcaption><b>Fig. C1</b> Check a campus. The diamond (actual damage) sits below the green luck band, so the campus earns the stamp. Simulated Sasria data.</figcaption></figure>
+      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/scc-rebate.webp" data-cap="Fig. C2 · Group rebate: the certified group at 64% of expected damage, the rest at 132%. Sasria data, simulated."><img src="assets/img/scc-rebate.webp" width="1600" height="1000" alt="Demo tab Group rebate with a rebate slider, the certified pool at 64% of expected damage and other campuses at 132%, and a chart of luck ranges by group size" loading="lazy"></button><figcaption><b>Fig. C2</b> The group rebate, with a slider for the rebate share and the luck range shrinking as campuses are judged together.</figcaption></figure>
+      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/scc-reader.webp" data-cap="Fig. C3 · Freedom check: Model 1 reads a peaceful report at a 29% chance of violence."><img src="assets/img/scc-reader.webp" width="1600" height="1000" alt="Demo tab Freedom check: Model 1 scores a peaceful protest report at 29 percent chance of violence and highlights the words behind the score" loading="lazy"></button><figcaption><b>Fig. C3</b> Freedom check. Model 1 runs in the browser: a peaceful report reads as peaceful, so it never counts against a campus.</figcaption></figure>
+      <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/dirisa-1st-place-2026.webp" data-cap="Fig. C4 · Team Eduvators receiving 1st place in the Technical Challenge, DIRISA Student Datathon Challenge 2026"><img src="assets/img/dirisa-1st-place-2026.webp" width="906" height="683" alt="Team Eduvators on stage holding a R30,000 cheque for 1st place in the Technical Challenge at the DIRISA Student Datathon Challenge 2026" loading="lazy"></button><figcaption><b>Fig. C4</b> Team Eduvators receiving first place in the Technical Challenge at the DIRISA Student Datathon Challenge 2026.</figcaption></figure>
+    </div>
+    <ul class="bullets" style="margin-top:2.5rem">
+      <li><b>Honest limits:</b> the Sasria datasets are simulated, so their patterns are associations, not proven causes. Model 3 is a prototype that Sasria would refit on its real claims.</li>
+      <li><b>Small real samples:</b> 15 TVET events show a pattern but prove nothing yet, 36 of 47 events rest on one news excerpt each, and news covers violent and urban protests more often.</li>
+    </ul>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="c-stack"><p class="margin"><b>07</b>Built with</p><div class="main">
+    <h2 id="c-stack">Built with</h2>
+    <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>Poisson and Gamma GLMs</li><li>Matplotlib</li><li>Jupyter</li><li>JavaScript</li><li>HTML and CSS</li><li>GitHub Pages</li></ul>
+  </div></section>
+
   <a class="next" href="#valorian" style="--n:var(--c-valorian)"><span class="label">Back to the start · EXP-01</span><strong>Valorian Intelligence</strong><span class="arrow" aria-hidden="true" style="font-size:2rem">→</span></a>
 </article>
 
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate.</span><span>Last updated 4 December 2026</span></div></footer>
+<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate.</span><span>Last updated 11 December 2026</span></div></footer>
 <script>
 (() => {
 "use strict";
@@ -1318,7 +1462,22 @@ const HCW = {
 const CRI = {"nomvula":{"p":"TTTTMTTTTTTT","s":78,"prov":false,"c":{"due":12,"on_time":11,"late":0,"missed":1},"m":12,"f":{"on_time_rate":[91.67,32.08],"consistency":[58.33,11.67],"participation":[50.0,7.5],"missed_behaviour":[75.0,11.25],"recovery":[100.0,10.0],"completeness":[100.0,5.0]},"n":"One missed contribution, followed by a recovery. The miss costs points for a while; paying again restores part of them."},"perfect":{"p":"TTTTTTTTTTTTTTTTTTTTTTTT","s":100,"prov":false,"c":{"due":24,"on_time":24,"late":0,"missed":0},"m":24,"f":{"on_time_rate":[100.0,35.0],"consistency":[100.0,20.0],"participation":[100.0,15.0],"missed_behaviour":[100.0,15.0],"recovery":[100.0,10.0],"completeness":[100.0,5.0]},"n":"Two full years with every payment on time. Every factor is at its maximum."},"late":{"p":"TLTLLTLTLLTL","s":72,"prov":false,"c":{"due":12,"on_time":5,"late":7,"missed":0},"m":12,"f":{"on_time_rate":[41.67,14.58],"consistency":[100.0,20.0],"participation":[50.0,7.5],"missed_behaviour":[100.0,15.0],"recovery":[100.0,10.0],"completeness":[100.0,5.0]},"n":"Never missed, but 7 of 12 payments came more than 3 days late. The on-time factor carries the most weight, so the index drops."},"missing":{"p":"TTMTMTTMTMTM","s":44,"prov":false,"c":{"due":12,"on_time":7,"late":0,"missed":5},"m":11,"f":{"on_time_rate":[58.33,20.42],"consistency":[8.33,1.67],"participation":[45.83,6.87],"missed_behaviour":[0.0,0.0],"recovery":[100.0,10.0],"completeness":[100.0,5.0]},"n":"5 of 12 periods missed. Missing a third or more takes the missed-behaviour factor to zero and breaks the streaks."},"new":{"p":"TT","s":86,"prov":true,"c":{"due":2,"on_time":2,"late":0,"missed":0},"m":2,"f":{"on_time_rate":[100.0,35.0],"consistency":[100.0,20.0],"participation":[8.33,1.25],"missed_behaviour":[100.0,15.0],"recovery":[100.0,10.0],"completeness":[100.0,5.0]},"n":"Only two payments so far, both on time. The index is marked provisional until at least three periods are on record."}};
 const CRI_FACTORS = [["on_time_rate","On-time contribution rate",35],["consistency","Contribution consistency",20],["participation","Length of verified participation",15],["missed_behaviour","Missed contribution behaviour",15],["recovery","Recovery after missed contributions",10],["completeness","Record completeness",5]];
 
+const SCC = {"1":[0.134,2.374,55.8],"5":[0.526,1.537,35.8],"10":[0.664,1.365,26.9],"20":[0.76,1.254,17.7],"40":[0.827,1.18,9.1],"120":[0.899,1.101,0.9]};
+
 const ARCH = {
+  scc: { cols: ["DATA","PREPARE","MODELS","CERTIFICATE","OUTPUT"], nodes: [
+    {id:"iss",c:0,l:"ISS protest reports",s:"855 real, 2013–2014",d:"Real protest reports from the ISS Protest and Public Violence Monitor, used to teach Model 1 how a violent protest reads."},
+    {id:"events",c:0,l:"Student protests",s:"47 real, 2015–2026",d:"Every student protest we could document, coded by the team from news and official statements, with a source link on each row."},
+    {id:"sasria",c:0,l:"Sasria datasets",s:"5 files, simulated",d:"Grievances, incidents, claims, a student survey and campus operations, simulated by the organisers. Read for patterns only, and labelled on every chart."},
+    {id:"clean",c:1,l:"Cleaning + checks",s:"21 rows removed, logged",d:"Duplicates and contradictions removed with a logged reason for each, and every figure in the report rechecked against its source on 7 December."},
+    {id:"m1",c:2,l:"Model 1 · labeller",s:"81% · ROC-AUC 0.88",d:"TF-IDF and logistic regression. Reads a protest report and gives the chance it describes violence, tested on 171 reports it never saw."},
+    {id:"m2",c:2,l:"Model 2 · escalation",s:"p = 0.41, no prediction",d:"Tried to predict which protest turns violent from its causes. It couldn’t, which is why the certificate rewards prevention instead."},
+    {id:"m3",c:2,l:"Model 3 · damage target",s:"two-part GLM",d:"How many claims times how big, from things a campus cannot control. The fair damage target for every campus, with a luck range."},
+    {id:"measures",c:3,l:"Five measures",s:"one per finding",d:"Answer complaints in 14 days, mediate first, publish payment dates, name march leaders and train marshals, talk about the cost of damage."},
+    {id:"rebate",c:3,l:"Group rebate",s:"judge 40 campuses, share 25%",d:"Sasria compares the certified group’s claims with Model 3’s target and pays 25% of the saving into an SRC and management fund."},
+    {id:"demo",c:4,l:"Live demo",s:"5 tabs, Model 1 in-browser",d:"Check a campus, the group rebate, the freedom check and who pays, on one web page anyone can open."},
+    {id:"report",c:4,l:"Report + deck",s:"4 notebooks, 18 slides",d:"The final report, an animated presentation and notebook pages that open in any browser."}],
+    edges: [["iss","clean"],["events","clean"],["sasria","clean"],["clean","m1"],["clean","m2"],["clean","m3"],["m2","measures"],["m3","rebate"],["measures","rebate"],["m1","demo"],["rebate","demo"],["measures","report"],["rebate","report"]] },
   valorian: { cols: ["INPUT","CHECKS","VERDICT","OUTPUT"], nodes: [
     {id:"ref",c:0,l:"Training data",s:"frozen reference sample",d:"The data the model learned from. Valorian freezes its distribution and the model’s baseline score, so every later batch is compared against the same yardstick."},
     {id:"batch",c:0,l:"Production batch",s:"new data to be scored",d:"Each new month or quarter of real-world data the model is scoring. Every prediction is logged with an ID so its outcome can be matched later."},
@@ -1773,6 +1932,34 @@ function bandColor(band) { return band === "healthy" ? css("--signal") : band ==
     });
     const dot = (c, hollow) => `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.45em;${hollow ? `border:1.5px solid ${c}` : `background:${c}`}"></i>`;
     out.innerHTML = `<span>${dot(ACC)}on time <b>${d.c.on_time}</b></span><span>${dot(WARN)}late <b>${d.c.late}</b></span><span>${dot(ALERT, true)}missed <b>${d.c.missed}</b></span><span style="flex-basis:100%;color:var(--ink)">${d.n}</span><span style="flex-basis:100%">Example patterns run through the project’s own scoring engine. An experimental measure, not a credit bureau score.</span>`;
+  }
+  seg(host, s => { key = s; render(); });
+  render(); onResize(chartHost, render);
+})();
+
+/* Safe Campus Certificate: luck range by group size */
+(function sccDemo() {
+  const host = $('[data-demo="scc"]'); if (!host) return;
+  const chartHost = $(".chart-host", host), out = $(".readout-row", host);
+  const ACC = css("--c-scc"), WARN = css("--warn"), INK = css("--ink"), MUTED = css("--muted"), DIM = css("--dim");
+  let key = "1";
+  function render() {
+    const [lo, hi, p] = SCC[key], W = widthOf(chartHost), narrow = W < 520;
+    const L = 8, R = 8, H = narrow ? 170 : 150, iw = W - L - R, MAX = 2.5;
+    const x = v => L + Math.min(v, MAX) / MAX * iw, y = 70;
+    chartHost.innerHTML = "";
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": `Luck range for ${key} campus${key === "1" ? "" : "es"} judged together: ${Math.round(lo * 100)}% to ${Math.round(hi * 100)}% of expected damage` }, chartHost);
+    const grid = svgEl("g", { class: "grid" }, svg);
+    [0, 0.5, 1, 1.5, 2, 2.5].forEach(v => { svgEl("line", { x1: x(v), x2: x(v), y1: 30, y2: y + 26 }, grid); const t = svgEl("text", { x: x(v), y: y + 44, "text-anchor": v === 0 ? "start" : v === MAX ? "end" : "middle" }, svg); t.textContent = `${Math.round(v * 100)}%`; });
+    svgEl("rect", { x: x(lo), y: y - 14, width: Math.max(2, x(hi) - x(lo)), height: 28, style: `fill:${ACC};opacity:.28` }, svg);
+    svgEl("rect", { x: x(lo), y: y - 14, width: Math.max(2, x(hi) - x(lo)), height: 28, style: `fill:none;stroke:${ACC};stroke-width:1.2` }, svg);
+    svgEl("line", { x1: x(1), x2: x(1), y1: 24, y2: y + 20, style: `stroke:${INK};stroke-width:1.6` }, svg);
+    const e = svgEl("text", { x: x(1) + 6, y: 34, style: `fill:${INK};font-size:12px` }, svg); e.textContent = "expected";
+    svgEl("line", { x1: x(0.82), x2: x(0.82), y1: 44, y2: y + 20, style: `stroke:${WARN};stroke-width:1.4;stroke-dasharray:3 4` }, svg);
+    const d = svgEl("text", { x: x(0.82) - 6, y: 52, "text-anchor": "end", style: `fill:${WARN};font-size:12px` }, svg); d.textContent = "18% drop";
+    const cap = svgEl("text", { x: L, y: H - 8, style: `fill:${DIM};font-size:11px` }, svg); cap.textContent = narrow ? "3-year damage as % of expected" : "Damage over three years as a share of expected damage. Band: 8 in 10 normal periods.";
+    const n = key === "1" ? "one campus" : `${key} campuses together`;
+    out.innerHTML = `<span>Luck range <b style="color:${ACC}">${Math.round(lo * 100)}% to ${Math.round(hi * 100)}%</b> of expected</span><span>Chance luck alone shows an 18% drop <b style="color:${p > 20 ? WARN : ACC}">${p}%</b></span><span style="flex-basis:100%;color:var(--ink)">${key === "1" ? "Judging one campus is mostly luck: more than half the time, luck alone would make it look 18% better. Try 40." : key === "40" ? "Forty campuses together: luck alone shows an 18% drop only 9% of the time. This is the group size the certificate uses." : `For ${n}, luck alone shows an 18% drop ${p}% of the time.`}</span><span style="flex-basis:100%;color:${MUTED}">From Model 3 on the Sasria datasets (simulated by the organisers).</span>`;
   }
   seg(host, s => { key = s; render(); });
   render(); onResize(chartHost, render);
