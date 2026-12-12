@@ -1415,7 +1415,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
 </article>
 
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate.</span><span>Last updated 12 December 2026</span></div></footer>
+<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate. Visits are counted without cookies or personal data.</span><span>Last updated 12 December 2026</span></div></footer>
 <script>
 (() => {
 "use strict";
@@ -1595,6 +1595,52 @@ document.addEventListener("click", e => {
   if (crossing) { e.preventDefault(); go(h); }
 });
 window.addEventListener("hashchange", route);
+
+/* =========================================================
+   Visits: phone alerts for tracked links (ntfy) and cookieless counts (GoatCounter).
+   No cookies, no names, no IP addresses: only the page, the source and the device type.
+   ========================================================= */
+(function visits() {
+  const NTFY = "https://ntfy.sh/tm-folio-85b48640f8d3f06abb7c";
+  const GC_CODE = "";            // GoatCounter site code, e.g. "thabang"; empty keeps the counter off
+  const NAMES = { valorian: "Valorian Intelligence", ubufakazi: "Ubufakazi", "hung-council-watch": "Hung Council Watch", "load-shedding": "Load Shedding", "stokvel-credit-passport": "Stokvel Credit Passport", "safe-campus-certificate": "Safe Campus Certificate" };
+  const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  const params = new URLSearchParams(location.search);
+  let me = false;
+  try { if (params.has("me")) localStorage.setItem("tm-me", "1"); me = localStorage.getItem("tm-me") === "1"; } catch (e) {}
+  const bot = navigator.webdriver || /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent);
+  let ref = (params.get("ref") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+  if (ref) store("tm-ref", ref); else ref = store("tm-ref") || "";
+  const from = (() => { try { const h = document.referrer && new URL(document.referrer).hostname; return h && h !== location.hostname ? h.replace(/^www\./, "") : ""; } catch (e) { return ""; } })();
+  const device = matchMedia("(pointer:coarse)").matches ? "phone or tablet" : "computer";
+
+  function alertPhone(title, body, tags) {
+    if (!ref || me || bot) return;
+    const q = new URLSearchParams({ title, tags });
+    fetch(`${NTFY}?${q}`, { method: "POST", body, mode: "no-cors", keepalive: true }).catch(() => {});
+  }
+  if (ref && !store("tm-alerted")) {
+    store("tm-alerted", "1");
+    alertPhone(`Portfolio opened: ${ref}`, `Your "${ref}" link was opened on a ${device}${from ? `, coming from ${from}` : ""}.`, "eyes");
+  }
+  function onView() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (NAMES[id] && !store(`tm-seen-${id}`)) {
+      store(`tm-seen-${id}`, "1");
+      alertPhone(`${ref}: reading ${NAMES[id]}`, `Someone from your "${ref}" link opened the ${NAMES[id]} page.`, "mag");
+    }
+    if (window.goatcounter && window.goatcounter.count && !me) {
+      window.goatcounter.count({ path: location.pathname + (NAMES[id] ? `#${id}` : ""), title: NAMES[id] || document.title, referrer: ref ? `ref:${ref}` : (document.referrer || "") });
+    }
+  }
+  window.addEventListener("hashchange", onView);
+  if (GC_CODE && !bot) {
+    window.goatcounter = { no_onload: true };
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.dataset.goatcounter = `https://${GC_CODE}.goatcounter.com/count`;
+    sc.onload = onView; document.head.appendChild(sc);
+  } else onView();
+})();
 
 /* scroll-spy for the home nav */
 const navLinks = $$(".nav a");
