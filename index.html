@@ -27,7 +27,7 @@
   --paper:#F3F1EC;                    /* plate behind light-background figures */
   --focus:#3DFF8F;
   /* project accents */
-  --c-valorian:#3DFF8F; --c-ubufakazi:#2EE6D6; --c-hcw:#FFB547; --c-ls:#FF7A66; --c-stokvel:#C6E66B; --c-scc:#B9A2FF;
+  --c-valorian:#3DFF8F; --c-ubufakazi:#2EE6D6; --c-hcw:#FFB547; --c-ls:#FF7A66; --c-stokvel:#C6E66B; --c-scc:#B9A2FF; --c-fin:#7EA6FF;
   /* type */
   --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
   --f-text:"Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -227,6 +227,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .plate img{aspect-ratio:1.9/1;object-fit:cover;object-position:center;background:var(--paper)}
 .plate.award img{aspect-ratio:4/5;object-fit:cover;object-position:top}
 .plate.photo{grid-column:1/-1}
+.fin-in{width:100%;font:inherit;font-family:var(--mono,monospace);font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line,#2a2f31);border-radius:2px;padding:.8rem .9rem}
+.fin-in:focus-visible{outline:2px solid var(--c-fin);outline-offset:2px}
+.fin-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.2rem}
+.fin-chips button{font:inherit;font-size:.8rem;color:var(--muted);background:transparent;border:1px solid var(--line,#2a2f31);border-radius:2px;padding:.35rem .6rem;cursor:pointer}
+.fin-chips button:hover{color:var(--ink);border-color:var(--c-fin)}
 .plate.photo img{aspect-ratio:906/683;object-position:center}
 .plates.certs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s4)}
 .plates.certs .plate span{padding:.55rem .6rem}
@@ -428,7 +433,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
 <div data-view="home">
   <section class="hero wrap" id="top" aria-labelledby="hero-name">
     <div class="nb">
-      <p class="margin" aria-label="Notebook entry details"><b>Entry 001</b>Johannesburg, ZA<br>Updated 12·12·2026<br><br>Subject: data science,<br>ML systems, evidence<br><br>Status: BSc IT Data Science<br>completed Dec 2026</p>
+      <p class="margin" aria-label="Notebook entry details"><b>Entry 001</b>Johannesburg, ZA<br>Updated 13·12·2026<br><br>Subject: data science,<br>ML systems, evidence<br><br>Status: BSc IT Data Science<br>completed Dec 2026</p>
       <div class="main">
         <div class="hero-grid">
           <div>
@@ -437,7 +442,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
             <p class="hero-lede">I’ve just completed my BSc IT in Data Science at EDUVOS in Johannesburg. I build machine-learning monitors, forensic tools and forecasts from real South African data, then test them until the results hold up.</p>
             <div class="hero-cta">
               <a class="btn primary" href="#systems">Explore the systems <span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="assets/Thabang_Manyama_CV.pdf?v=2026-12-12" target="_blank" rel="noopener">Open my CV <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="assets/Thabang_Manyama_CV.pdf?v=2026-12-13" target="_blank" rel="noopener">Open my CV <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <figure class="fig-portrait">
@@ -462,8 +467,8 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
             <p class="scope-note" id="scope-note" data-state="ok" role="status" aria-live="polite">MONITOR: STABLE<br>PSI 0.008 · DriftScore 100</p>
           </div>
           <dl class="readouts">
-            <div><dt>Systems shipped</dt><dd>6<small>5 with live demos</small></dd></div>
-            <div><dt>Tests passing</dt><dd class="g">182/182<small>Valorian, Python 3.10–3.12</small></dd></div>
+            <div><dt>Systems shipped</dt><dd>7<small>6 with live demos</small></dd></div>
+            <div><dt>Tests passing</dt><dd class="g">212/212<small>Valorian, Python 3.10–3.12</small></dd></div>
             <div><dt>Forecast ROC-AUC</dt><dd>0.88<small>unseen 2021 election</small></dd></div>
             <div><dt>Languages parsed</dt><dd>5<small>Ubufakazi statements</small></dd></div>
             <div><dt>Distinctions</dt><dd>16<small>incl. all 9 final-year modules</small></dd></div>
@@ -475,11 +480,11 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
 
   <section class="section wrap" id="systems" aria-labelledby="systems-title">
     <div class="nb">
-      <p class="margin"><b>§ 1 · Systems</b>6 entries<br>2025–2026<br><br>Each opens a full<br>dossier: purpose,<br>how to use it,<br>architecture,<br>evidence.</p>
+      <p class="margin"><b>§ 1 · Systems</b>7 entries<br>2025–2026<br><br>Each opens a full<br>dossier: purpose,<br>how to use it,<br>architecture,<br>evidence.</p>
       <div class="main">
         <div class="section-head">
           <h2 class="section-title" id="systems-title">The experiment log</h2>
-          <p class="section-intro">Six systems, built on real South African data wherever it exists, and labelled clearly where it is synthetic or simulated. Each started as a question, and the answer had to survive testing. One of the hypotheses didn’t, and that’s in here too.</p>
+          <p class="section-intro">Seven systems, built on real South African data wherever it exists, and labelled clearly where it is synthetic or simulated. Each started as a question, and the answer had to survive testing. One of the hypotheses didn’t, and that’s in here too.</p>
         </div>
         <div class="log">
           <a class="entry" href="#safe-campus-certificate" style="--c:var(--c-scc)">
@@ -494,7 +499,23 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">1st place · team lead</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/scc-campus.webp" width="1600" height="1000" alt="Safe Campus Certificate demo: Soweto Campus with damage below its luck range and a certified stamp" loading="lazy"><span class="tag">Fig. 2 · live demo, simulated Sasria data</span></div>
+              <div class="shot"><img src="assets/img/scc-hero.webp" width="1600" height="1000" alt="Safe Campus Certificate demo front page over a photo of the University of Johannesburg, with headline figures 82%, 124%, 18% less and 14%" loading="lazy"><span class="tag">Fig. 2 · live demo, simulated Sasria data</span></div>
+            </figure>
+          </a>
+
+          <a class="entry" href="#finsight" style="--c:var(--c-fin)">
+            <div>
+              <div class="entry-meta"><span class="label">EXP-07 · Dec 2026</span><span class="label live"><span class="dot" aria-hidden="true"></span>Personal finance · live</span></div>
+              <h3 class="entry-title">FINSIGHT</h3>
+              <p class="entry-plain">Drop in a South African bank statement and see where the money went, what repeats and whether it will last until payday. Read in your own browser, never uploaded.</p>
+              <dl class="entry-hr">
+                <div><dt>Hypothesis</dt><dd>Rules for local payees plus a model can sort a statement reliably.</dd></div>
+                <div><dt>Result</dt><dd>90.9% of payments in the right category and 1,341 of 1,341 transactions read correctly (generated statements). Valorian checks the model.</dd></div>
+              </dl>
+              <div class="entry-foot"><span class="chip">72 tests · runs on device</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
+            </div>
+            <figure class="entry-fig">
+              <div class="shot"><img src="assets/img/finsight-landing.webp" width="1366" height="820" alt="FINSIGHT front page: Your bank statement, explained, over a photo of Table Mountain, with a box to drop PDF statements" loading="lazy"><span class="tag">Fig. 3 · don4chnge.github.io/finsight</span></div>
             </figure>
           </a>
 
@@ -505,12 +526,12 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <p class="entry-plain">Warns you when a machine-learning model that is already in use has quietly stopped working.</p>
               <dl class="entry-hr">
                 <div><dt>Hypothesis</dt><dd>A model can lose accuracy while every input still looks normal.</dd></div>
-                <div><dt>Result</dt><dd>Caught an 11.3% performance drop that input-only monitoring missed. 182 tests passing.</dd></div>
+                <div><dt>Result</dt><dd>Caught an 11.3% performance drop that input-only monitoring missed. 212 tests passing, and in real use inside FINSIGHT.</dd></div>
               </dl>
               <div class="entry-foot"><span class="chip">Confirmed</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/valorian-dashboard.webp" width="1440" height="900" alt="Valorian dashboard headline: The model got worse, and the inputs don’t show it, above a strip of three health checks for six monthly batches" loading="lazy"><span class="tag">Fig. 3 · live Streamlit dashboard</span></div>
+              <div class="shot"><img src="assets/img/valorian-dashboard.webp" width="1440" height="900" alt="Valorian dashboard headline: The model got worse, and the inputs don’t show it, above a strip of three health checks for six monthly batches" loading="lazy"><span class="tag">Fig. 4 · live Streamlit dashboard</span></div>
             </figure>
           </a>
 
@@ -526,7 +547,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">2nd place · team lead</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi home page: One syndicate. Many dockets. One investigation." loading="lazy"><span class="tag">Fig. 4 · ubufakazi.onrender.com</span></div>
+              <div class="shot"><img src="assets/img/ubufakazi-home.webp" width="1440" height="900" alt="Ubufakazi home page: One syndicate. Many dockets. One investigation." loading="lazy"><span class="tag">Fig. 5 · ubufakazi.onrender.com</span></div>
             </figure>
           </a>
 
@@ -542,7 +563,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">Rejected → pivoted</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/hcw-forecast.webp" width="1440" height="900" alt="Hung Council Watch dashboard: map of municipal hung-council risk, 77 councils expected to be hung" loading="lazy"><span class="tag">Fig. 5 · public D3 dashboard</span></div>
+              <div class="shot"><img src="assets/img/hcw-forecast.webp" width="1440" height="900" alt="Hung Council Watch dashboard: map of municipal hung-council risk, 77 councils expected to be hung" loading="lazy"><span class="tag">Fig. 6 · public D3 dashboard</span></div>
             </figure>
           </a>
 
@@ -558,7 +579,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">Confirmed</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/ls-powerbi.webp" width="1153" height="644" alt="Power BI dashboard: worst month 3,213 MW, 49 months analysed, load shedding against retail growth" loading="lazy"><span class="tag">Fig. 6 · Power BI dashboard</span></div>
+              <div class="shot"><img src="assets/img/ls-powerbi.webp" width="1153" height="644" alt="Power BI dashboard: worst month 3,213 MW, 49 months analysed, load shedding against retail growth" loading="lazy"><span class="tag">Fig. 7 · Power BI dashboard</span></div>
             </figure>
           </a>
           <a class="entry" href="#stokvel-credit-passport" style="--c:var(--c-stokvel)">
@@ -573,7 +594,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
               <div class="entry-foot"><span class="chip">Prototype · live demo</span><span class="entry-open">Open dossier <span class="arrow" aria-hidden="true">→</span></span></div>
             </div>
             <figure class="entry-fig">
-              <div class="shot"><img src="assets/img/stokvel-member.webp" width="1440" height="860" alt="Stokvel Credit Passport member overview with a reliability index of 77 out of 100" loading="lazy"><span class="tag">Fig. 7 · live demo, synthetic data</span></div>
+              <div class="shot"><img src="assets/img/stokvel-member.webp" width="1440" height="860" alt="Stokvel Credit Passport member overview with a reliability index of 77 out of 100" loading="lazy"><span class="tag">Fig. 8 · live demo, synthetic data</span></div>
             </figure>
           </a>
         </div>
@@ -590,12 +611,12 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
           <p class="section-intro">No skill bars. Each line lists the tools and where you can see them used.</p>
         </div>
         <div class="methods">
-          <div class="method"><h3>Machine learning</h3><p class="tools">scikit-learn, XGBoost, KMeans, logistic regression, random forests, feature engineering, time-ordered validation, model monitoring</p><p class="proof">Proof: <a href="#safe-campus-certificate">Safe Campus Certificate</a> (1st, DIRISA Datathon), <a href="#hung-council-watch">Hung Council Watch</a>, <a href="#valorian">Valorian</a></p></div>
+          <div class="method"><h3>Machine learning</h3><p class="tools">scikit-learn, XGBoost, KMeans, logistic regression, random forests, feature engineering, time-ordered validation, model monitoring</p><p class="proof">Proof: <a href="#safe-campus-certificate">Safe Campus Certificate</a> (1st, DIRISA Datathon), <a href="#finsight">FINSIGHT</a>, <a href="#hung-council-watch">Hung Council Watch</a>, <a href="#valorian">Valorian</a></p></div>
           <div class="method"><h3>Statistics</h3><p class="tools">Hypothesis and permutation testing, PSI, Kolmogorov–Smirnov, chi-square, OLS, distributed-lag and fixed-effects regression, confidence intervals</p><p class="proof">Proof: <a href="#safe-campus-certificate">Safe Campus Certificate</a>, <a href="#load-shedding">Load Shedding</a>, <a href="#valorian">Valorian</a></p></div>
-          <div class="method"><h3>Languages</h3><p class="tools">Python, R, SQL, JavaScript, TypeScript</p><p class="proof">Proof: all six systems</p></div>
+          <div class="method"><h3>Languages</h3><p class="tools">Python, R, SQL, JavaScript, TypeScript</p><p class="proof">Proof: all seven systems</p></div>
           <div class="method"><h3>Data engineering</h3><p class="tools">pandas, NumPy, SQLite, Postgres, reproducible pipelines from raw institutional data, Microsoft Fabric</p><p class="proof">Proof: <a href="#hung-council-watch">Hung Council Watch</a>, <a href="#stokvel-credit-passport">Stokvel Credit Passport</a> · Fabric Data Engineer certification</p></div>
           <div class="method"><h3>Visualisation</h3><p class="tools">D3.js, Streamlit, Power BI, Tableau, Matplotlib, Excel</p><p class="proof">Proof: <a href="#hung-council-watch">D3 dashboard</a>, <a href="#valorian">Streamlit</a>, <a href="#load-shedding">Power BI</a></p></div>
-          <div class="method"><h3>Software engineering</h3><p class="tools">Git and GitHub, GitHub Actions CI, pytest, Playwright, FastAPI, Next.js and React, database migrations, Netlify and Render deployment, object-oriented design</p><p class="proof">Proof: <a href="#stokvel-credit-passport">263-test suite</a>, <a href="#valorian">182-test suite</a>, <a href="#ubufakazi">Ubufakazi</a></p></div>
+          <div class="method"><h3>Software engineering</h3><p class="tools">Git and GitHub, GitHub Actions CI, pytest, Playwright, FastAPI, Next.js and React, database migrations, Netlify and Render deployment, object-oriented design</p><p class="proof">Proof: <a href="#stokvel-credit-passport">263-test suite</a>, <a href="#valorian">212-test suite</a>, <a href="#ubufakazi">Ubufakazi</a></p></div>
           <div class="method"><h3>Security &amp; forensics</h3><p class="tools">SHA-256 evidence hashing, HMAC-keyed identifiers, Content Security Policy, session monitoring, network security</p><p class="proof">Proof: <a href="#ubufakazi">Ubufakazi</a> (2nd, HackSecure 2026), <a href="#stokvel-credit-passport">20-point security checklist</a> · 3rd, ITWeb hackathon</p></div>
           <div class="method"><h3>Cloud</h3><p class="tools">Azure Machine Learning, Microsoft Fabric, Kubernetes and cloud-native fundamentals</p><p class="proof">Proof: 3 Microsoft certifications</p></div>
         </div>
@@ -613,7 +634,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
         </div>
         <div class="record-grid">
           <ol class="timeline">
-            <li><time datetime="2026-12-10">10 Dec 2026</time><div><h3>BSc IT: Data Science completed, EDUVOS <span class="k">NQF 7</span></h3><p>All requirements met (377 credits), confirmed by the Registrar; the degree is conferred at the 2027 graduation. 16 distinctions, including all nine final-year modules. <button class="link" type="button" data-lightbox="assets/img/completion-letter-2026.webp" data-paper data-cap="Fig. 16 · EDUVOS letter confirming completion of the BSc IT: Data Science, 10 December 2026 (student number hidden)">View the letter</button></p></div></li>
+            <li><time datetime="2026-12-10">10 Dec 2026</time><div><h3>BSc IT: Data Science completed, EDUVOS <span class="k">NQF 7</span></h3><p>All requirements met (377 credits), confirmed by the Registrar; the degree is conferred at the 2027 graduation. 16 distinctions, including all nine final-year modules. <button class="link" type="button" data-lightbox="assets/img/completion-letter-2026.webp" data-paper data-cap="Fig. 17 · EDUVOS letter confirming completion of the BSc IT: Data Science, 10 December 2026 (student number hidden)">View the letter</button></p></div></li>
             <li><time datetime="2026-12-10">10 Dec 2026</time><div><h3>1st place, Technical Challenge, DIRISA Student Datathon Challenge 2026 <span class="k">Team lead</span></h3><p>Sasria challenge on student protest dynamics, hosted by NICIS and DIRISA. Led Team Eduvators (EDUVOS) to first place and a R30,000 prize with the <a class="link" href="#safe-campus-certificate">Safe Campus Certificate</a>.</p></div></li>
             <li><time datetime="2026-11-16">16 Nov 2026</time><div><h3>Top Achiever Awards, Blocks 2 and 3 2026, EDUVOS <span class="k">Final year</span></h3><p>Two Certificates of Achievement, one for each teaching block, for outstanding academic achievement as a Top Achiever, BSc IT: Data Science.</p></div></li>
             <li><time datetime="2026-10">Oct 2026</time><div><h3>2nd place, HackSecure 2026 (CyberM8) <span class="k">Team lead</span></h3><p>Track 4, Digital Forensics Lite. Led Team CyberThreat to build and ship <a class="link" href="#ubufakazi">Ubufakazi</a>, a live digital forensics platform for scam victims.</p></div></li>
@@ -630,18 +651,18 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
           </ol>
           <div>
             <div class="plates awards">
-              <button class="plate award photo" type="button" data-lightbox="assets/img/dirisa-1st-place-2026.webp" data-cap="Fig. 8 · 1st place, Technical Challenge, DIRISA Student Datathon Challenge 2026: Team Eduvators, EDUVOS"><img src="assets/img/dirisa-1st-place-2026.webp" width="906" height="683" alt="Team Eduvators on stage with a R30,000 cheque for 1st place in the Technical Challenge, DIRISA Student Datathon Challenge 2026" loading="lazy"><span><b>Fig. 8 · 1st place, DIRISA Student Datathon 2026</b>Technical Challenge · 10 Dec 2026</span></button>
-              <button class="plate award" type="button" data-lightbox="assets/img/hacksecure-team-2026.webp" data-cap="Fig. 9 · 2nd place at HackSecure 2026 (CyberM8), Team CyberThreat: Thabang Manyama (lead), Amani Tondi, Shaun Matlou"><img src="assets/img/hacksecure-team-2026.webp" width="1000" height="1250" alt="Team CyberThreat holding the HackSecure 2026 second place certificate" loading="lazy" style="object-position:center"><span><b>Fig. 9 · 2nd place, HackSecure</b>Oct 2026</span></button>
-              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-2025.webp" data-paper data-cap="Fig. 10 · EDUVOS Academic Top Achiever 2025 certificate, dated 26 June 2026"><img src="assets/img/cert-top-achiever-2025.webp" width="900" height="1334" alt="EDUVOS 2025 Academic Top Achiever certificate awarded to Thabang Manyama" loading="lazy"><span><b>Fig. 10 · Top Achiever 2025</b>EDUVOS · 26 Jun 2026</span></button>
-              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block2-2026.webp" data-paper data-cap="Fig. 11 · EDUVOS Top Achiever Award, Block 2 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block2-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 2 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 11 · Top Achiever, Block 2</b>EDUVOS · 16 Nov 2026</span></button>
-              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block3-2026.webp" data-paper data-cap="Fig. 12 · EDUVOS Top Achiever Award, Block 3 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block3-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 3 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 12 · Top Achiever, Block 3</b>EDUVOS · 16 Nov 2026</span></button>
+              <button class="plate award photo" type="button" data-lightbox="assets/img/dirisa-1st-place-2026.webp" data-cap="Fig. 9 · 1st place, Technical Challenge, DIRISA Student Datathon Challenge 2026: Team Eduvators, EDUVOS"><img src="assets/img/dirisa-1st-place-2026.webp" width="906" height="683" alt="Team Eduvators on stage with a R30,000 cheque for 1st place in the Technical Challenge, DIRISA Student Datathon Challenge 2026" loading="lazy"><span><b>Fig. 9 · 1st place, DIRISA Student Datathon 2026</b>Technical Challenge · 10 Dec 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/hacksecure-team-2026.webp" data-cap="Fig. 10 · 2nd place at HackSecure 2026 (CyberM8), Team CyberThreat: Thabang Manyama (lead), Amani Tondi, Shaun Matlou"><img src="assets/img/hacksecure-team-2026.webp" width="1000" height="1250" alt="Team CyberThreat holding the HackSecure 2026 second place certificate" loading="lazy" style="object-position:center"><span><b>Fig. 10 · 2nd place, HackSecure</b>Oct 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-2025.webp" data-paper data-cap="Fig. 11 · EDUVOS Academic Top Achiever 2025 certificate, dated 26 June 2026"><img src="assets/img/cert-top-achiever-2025.webp" width="900" height="1334" alt="EDUVOS 2025 Academic Top Achiever certificate awarded to Thabang Manyama" loading="lazy"><span><b>Fig. 11 · Top Achiever 2025</b>EDUVOS · 26 Jun 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block2-2026.webp" data-paper data-cap="Fig. 12 · EDUVOS Top Achiever Award, Block 2 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block2-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 2 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 12 · Top Achiever, Block 2</b>EDUVOS · 16 Nov 2026</span></button>
+              <button class="plate award" type="button" data-lightbox="assets/img/cert-top-achiever-block3-2026.webp" data-paper data-cap="Fig. 13 · EDUVOS Top Achiever Award, Block 3 2026, Certificate of Achievement dated 16 November 2026"><img src="assets/img/cert-top-achiever-block3-2026.webp" width="900" height="1273" alt="EDUVOS Certificate of Achievement, Top Achiever Award Block 3 2026, awarded to Thabang Washington Manyama" loading="lazy"><span><b>Fig. 13 · Top Achiever, Block 3</b>EDUVOS · 16 Nov 2026</span></button>
             </div>
             <div class="plates certs">
-              <button class="plate" type="button" data-lightbox="assets/img/cert-fabric.webp" data-cap="Fig. 13 · Microsoft Certified: Fabric Data Engineer Associate, earned 4 August 2026"><img src="assets/img/cert-fabric.webp" width="1000" height="528" alt="Microsoft certificate: Fabric Data Engineer Associate" loading="lazy"><span><b>Fig. 13 · Fabric</b>Microsoft · 4 Aug 2026</span></button>
-              <button class="plate" type="button" data-lightbox="assets/img/cert-powerbi.webp" data-cap="Fig. 14 · Microsoft Certified: Power BI Data Analyst Associate, earned 24 April 2026"><img src="assets/img/cert-powerbi.webp" width="1000" height="528" alt="Microsoft certificate: Power BI Data Analyst Associate" loading="lazy"><span><b>Fig. 14 · Power BI</b>Microsoft · 24 Apr 2026</span></button>
-              <button class="plate" type="button" data-lightbox="assets/img/cert-azure-ds.webp" data-cap="Fig. 15 · Microsoft Certified: Azure Data Scientist Associate, earned 14 April 2026"><img src="assets/img/cert-azure-ds.webp" width="1000" height="528" alt="Microsoft certificate: Azure Data Scientist Associate" loading="lazy"><span><b>Fig. 15 · Azure DS</b>Microsoft · 14 Apr 2026</span></button>
+              <button class="plate" type="button" data-lightbox="assets/img/cert-fabric.webp" data-cap="Fig. 14 · Microsoft Certified: Fabric Data Engineer Associate, earned 4 August 2026"><img src="assets/img/cert-fabric.webp" width="1000" height="528" alt="Microsoft certificate: Fabric Data Engineer Associate" loading="lazy"><span><b>Fig. 14 · Fabric</b>Microsoft · 4 Aug 2026</span></button>
+              <button class="plate" type="button" data-lightbox="assets/img/cert-powerbi.webp" data-cap="Fig. 15 · Microsoft Certified: Power BI Data Analyst Associate, earned 24 April 2026"><img src="assets/img/cert-powerbi.webp" width="1000" height="528" alt="Microsoft certificate: Power BI Data Analyst Associate" loading="lazy"><span><b>Fig. 15 · Power BI</b>Microsoft · 24 Apr 2026</span></button>
+              <button class="plate" type="button" data-lightbox="assets/img/cert-azure-ds.webp" data-cap="Fig. 16 · Microsoft Certified: Azure Data Scientist Associate, earned 14 April 2026"><img src="assets/img/cert-azure-ds.webp" width="1000" height="528" alt="Microsoft certificate: Azure Data Scientist Associate" loading="lazy"><span><b>Fig. 16 · Azure DS</b>Microsoft · 14 Apr 2026</span></button>
             </div>
-            <div class="plates" style="grid-template-columns:minmax(0,1fr);margin-top:var(--s4)"><button class="plate award" type="button" data-lightbox="assets/img/completion-letter-2026.webp" data-paper data-cap="Fig. 16 · EDUVOS letter confirming completion of the BSc IT: Data Science, 10 December 2026 (student number hidden)"><img src="assets/img/completion-letter-2026.webp" width="1000" height="1413" alt="EDUVOS letter dated 10 December 2026 confirming Thabang Washington Manyama met the requirements for the BSc IT: Data Science" loading="lazy" style="aspect-ratio:1000/1050"><span><b>Fig. 16 · Degree completed</b>EDUVOS Registrar · 10 Dec 2026</span></button></div>
+            <div class="plates" style="grid-template-columns:minmax(0,1fr);margin-top:var(--s4)"><button class="plate award" type="button" data-lightbox="assets/img/completion-letter-2026.webp" data-paper data-cap="Fig. 17 · EDUVOS letter confirming completion of the BSc IT: Data Science, 10 December 2026 (student number hidden)"><img src="assets/img/completion-letter-2026.webp" width="1000" height="1413" alt="EDUVOS letter dated 10 December 2026 confirming Thabang Washington Manyama met the requirements for the BSc IT: Data Science" loading="lazy" style="aspect-ratio:1000/1050"><span><b>Fig. 17 · Degree completed</b>EDUVOS Registrar · 10 Dec 2026</span></button></div>
             <div class="distinctions">
               <p class="label">16 module distinctions · by year</p>
               <div class="dist-row"><p class="yr">2026<small>Year 3 · 9</small></p><div><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><b>Linear Algebra with Applications 97%</b>, Business Management and Entrepreneurship 88%, Operating Systems 88%, 4IR Technologies 84%, Sensors Data Management, IoT Mining and Analytics 82%, OO Systems Analysis and Design 80%, Project: Data Science 80%, R Programming for Data Science 80%, Research Design and Methodology 76%</p></div></div>
@@ -688,7 +709,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
           <div><span class="label">Email</span><span class="v mono" id="email">thabangmanyama19@gmail.com</span><button class="btn" type="button" data-copy="thabangmanyama19@gmail.com">Copy</button></div>
           <div><span class="label">LinkedIn</span><span class="v">Thabang Manyama</span><a class="btn" href="https://www.linkedin.com/in/thabang-manyama-593777228/" target="_blank" rel="noopener">Open ↗</a></div>
           <div><span class="label">GitHub</span><span class="v">github.com/Don4chnge</span><a class="btn" href="https://github.com/Don4chnge" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><span class="label">CV</span><span class="v">Thabang Manyama · PDF</span><a class="btn primary" href="assets/Thabang_Manyama_CV.pdf?v=2026-12-12" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><span class="label">CV</span><span class="v">Thabang Manyama · PDF</span><a class="btn primary" href="assets/Thabang_Manyama_CV.pdf?v=2026-12-13" target="_blank" rel="noopener">Open ↗</a></div>
         </div>
         <p class="vh" id="copy-status" role="status" aria-live="polite"></p>
       </div>
@@ -700,7 +721,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
   <header class="d-head">
     <a class="back" href="#systems" data-back><span class="arrow" aria-hidden="true">←</span> All systems</a>
     <div class="nb">
-      <p class="margin"><b>EXP-01</b>ML monitoring<br>2026 · v0.6.0<br><br>Status:<br>confirmed,<br>one finding corrected</p>
+      <p class="margin"><b>EXP-01</b>ML monitoring<br>2026 · v0.7.0<br><br>Status:<br>confirmed,<br>one finding corrected</p>
       <div class="main">
         <h1 class="d-title" id="v-title">Valorian Intelligence</h1>
         <p class="d-sub">A smoke alarm for machine-learning models. It tells you when a model that is already in use has quietly stopped working.</p>
@@ -710,15 +731,15 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
         </div>
         <dl class="d-facts">
           <div><dt>My role</dt><dd>Sole author: design, code, tests, dashboard</dd></div>
-          <div><dt>Type</dt><dd>Open-source Python library (v0.6.0, alpha) + Streamlit dashboard</dd></div>
+          <div><dt>Type</dt><dd>Open-source Python library (v0.7.0, alpha) + Streamlit dashboard</dd></div>
           <div><dt>Real data</dt><dd>Stats SA Quarterly Labour Force Survey, 31k–41k people per quarter</dd></div>
-          <div><dt>Quality</dt><dd>182 automated tests, CI on Python 3.10–3.12, a reproducible benchmark</dd></div>
+          <div><dt>Quality</dt><dd>212 automated tests, CI on Python 3.10–3.12, a reproducible benchmark</dd></div>
         </dl>
         <div class="d-results" style="--n:4">
           <div><b>−11.3%</b><span>performance drop caught while every input looked normal</span></div>
           <div><b>0</b><span>false alarms across five real survey quarters</span></div>
           <div><b>p = 0.002</b><span>hidden shift confirmed with 500 household-level permutations</span></div>
-          <div><b>182/182</b><span>tests passing, up from 78 in the first release</span></div>
+          <div><b>212/212</b><span>tests passing, up from 78 in the first release</span></div>
         </div>
       </div>
     </div>
@@ -787,7 +808,9 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
       <li><b>Multivariate drift</b> via a domain classifier: label reference rows 0 and current rows 1, train a depth-limited random forest, score by cross-validated ROC-AUC. Attribution uses permutation importance on held-out rows, and the significance test shuffles whole households, since survey rows from one home are not independent.</li>
       <li><b>DriftScore</b> weights performance 0.70, worst-feature PSI 0.20 and share of drifted features 0.10, with a documented reason for each weight. Without labels it falls back to an inputs-only mode and says so.</li>
       <li><b>Benchmarked, not just asserted.</b> A reproducible benchmark measures false-alarm and detection rates across seeds and sample sizes, with the open-source tool Evidently run on the same samples for comparison.</li>
-      <li><b>Every run is stored in SQLite</b> and drawn by the Streamlit dashboard. GitHub Actions runs the 182-test suite and both demos on Python 3.10, 3.11 and 3.12.</li>
+      <li><b>In real use, and better for it (0.7.0):</b> running Valorian on <a class="link" href="#finsight">FINSIGHT</a>’s model showed that columns made mostly of one value, such as 0/1 flags, always scored a PSI near zero: a flag moving from 5% to 95% read as stable. Repeated values now get their own bin, with 30 new tests.</li>
+      <li><b>Monitoring without the training data:</b> a <code>ReferenceProfile</code> saves the reference as a small JSON summary and checks batches as small as 30 rows, answering “insufficient evidence” when there is too little to judge. FINSIGHT ships one instead of its private training data.</li>
+      <li><b>Every run is stored in SQLite</b> and drawn by the Streamlit dashboard. GitHub Actions runs the 212-test suite and both demos on Python 3.10, 3.11 and 3.12.</li>
     </ul>
   </div></section>
 
@@ -1262,7 +1285,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
     <div class="figs">
       <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/stokvel-member.webp" data-cap="Fig. S1 · Member overview: reliability index of 77 with its explanation. Synthetic demo data."><img src="assets/img/stokvel-member.webp" width="1440" height="860" alt="Member overview showing a reliability index of 77 out of 100, a ring of contribution dots and the reasons behind the index" loading="lazy"></button><figcaption><b>Fig. S1</b> The member overview. 11 of 12 contributions on time, one miss followed by a recovery: index 77. Synthetic demo data.</figcaption></figure>
       <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/stokvel-ledger.webp" data-cap="Fig. S2 · Ledger integrity: 2,160 events, chain verified, tampering simulation."><img src="assets/img/stokvel-ledger.webp" width="1440" height="860" alt="Ledger integrity page with 2160 ledger events, a verified chain and a tampering simulation" loading="lazy"></button><figcaption><b>Fig. S2</b> Ledger integrity: 2,160 events, chain verified, with a tampering simulation that never touches the stored ledger.</figcaption></figure>
-      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/stokvel-hero.webp" data-cap="Fig. S3 · Public home page with an animated Cape Town skyline."><img src="assets/img/stokvel-hero.webp" width="1440" height="860" alt="Stokvel Credit Passport home page: Your contributions. Your financial identity, over a drawn Cape Town skyline" loading="lazy"></button><figcaption><b>Fig. S3</b> The public site. The hero moves through drawn skylines of ten South African cities.</figcaption></figure>
+      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/stokvel-hero.webp" data-cap="Fig. S3 · Public home page with an animated Cape Town skyline."><img src="assets/img/stokvel-hero.webp" width="1440" height="900" alt="Stokvel Credit Passport home page: Your contributions. Your financial identity, over a drawn Cape Town skyline" loading="lazy"></button><figcaption><b>Fig. S3</b> The public site. The hero moves through drawn skylines of ten South African cities.</figcaption></figure>
     </div>
     <div class="tbl-wrap" style="margin-top:2.5rem"><table>
       <caption class="vh">Test results from the last full run, 10 November 2026</caption>
@@ -1332,7 +1355,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
     <h2 id="c-plain">What it does, in plain English</h2>
     <ol class="steps">
       <li><p><b>A campus earns the certificate with five measures</b>, each taken from a finding in our data: answer complaints within 14 days, offer mediation before a protest, publish NSFAS and fee payment dates, run fair SRC elections with named march leaders and trained marshals, and talk about the cost of damage at registration.</p></li>
-      <li><p><b>Every campus gets a fair damage target.</b> Model 3 works out how much damage a campus like this one normally has, using only things it cannot control: student numbers, funding delays, poverty and the value of its buildings.</p></li>
+      <li><p><b>Every campus gets a fair damage target.</b> Model 3 works out how much damage a campus like this one normally has, from its student numbers, funding delays, student poverty, the value of its buildings and its claims in earlier years.</p></li>
       <li><p><b>Sasria judges the group, not one campus.</b> Over three years, one campus’s damage is mostly luck. Forty campuses together are not.</p></li>
       <li><p><b>The saving is shared.</b> If the certified group claims less than its target, 25% of the saving goes into a fund the SRC and management run together. Sasria keeps the rest.</p></li>
       <li><p><b>The right to protest is protected.</b> The certificate counts damage, never protest. The SRC co-signs it, and a twice-yearly student survey checks that students still feel free to protest.</p></li>
@@ -1369,9 +1392,9 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
       <li><b>Cleaning you can audit:</b> 21 duplicate or contradictory ISS reports removed, each one logged with its reason. The grievances file (about 237 MB) is kept compressed so every notebook runs from a fresh clone.</li>
       <li><b>Model 1, report labeller:</b> TF-IDF and logistic regression on 855 real ISS protest reports. Locked 20% test set and 5-fold cross-validation, split by report text so near-copies can’t leak between training and testing.</li>
       <li><b>Model 2, escalation:</b> regularised logistic regression on 47 protests, tested with leave-one-out and a permutation test. It found no reliable way to predict which protest turns violent (ROC-AUC 0.56, p = 0.41), and we reported that instead of hiding it.</li>
-      <li><b>Model 3, expected damage:</b> a two-part GLM, a Poisson model for how many claims times a Gamma model for how big, using only risks the campus cannot control. Trained on 2012/13 to 2021/22, tested on four locked years, compared with four other models and checked with a campus bootstrap.</li>
+      <li><b>Model 3, expected damage:</b> a two-part GLM, a Poisson model for how many claims times a Gamma model for how big, from campus size, funding delays, poverty, building value and past claims. Trained on 2012/13 to 2021/22, tested on four locked years, compared with four other models and checked with a campus bootstrap.</li>
       <li><b>Luck ranges:</b> each campus gets a band covering 8 in 10 normal three-year periods. On the test years, 73% of campuses landed inside it, close to the 80% it was built for.</li>
-      <li><b>Live demo:</b> one HTML page with five tabs. Model 1’s word weights are exported to JSON and run inside the browser; the other tabs read results exported from the notebooks.</li>
+      <li><b>Live demo:</b> one HTML page with five tabs and real, licensed photos of each university. Model 1’s word weights are exported to JSON and run inside the browser; the other tabs read results exported from the notebooks.</li>
     </ul>
   </div></section>
 
@@ -1395,7 +1418,7 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
       <li><b>The business case:</b> the 40 most engaged campuses claimed 64% of expected damage and the other 80 claimed 132%, a gap worth about R790 million over three years. A 25% rebate pays about R198 million into SRC and management funds. If every campus engaged like the top third, Sasria would still save about R723 million, 13.6% of claims, after paying rebates.</li>
     </ul>
     <div class="figs" style="margin-top:2.5rem">
-      <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/scc-campus.webp" data-cap="Fig. C1 · Check a campus: UJ Soweto Campus, expected R129m, actual R31.8m, certificate stamp awarded. Sasria data, simulated."><img src="assets/img/scc-campus.webp" width="1600" height="1000" alt="Demo tab Check a campus: Soweto Campus with actual damage R31.8m below its luck range and expected damage of R129m, and a certified stamp" loading="lazy"></button><figcaption><b>Fig. C1</b> Check a campus. The diamond (actual damage) sits below the green luck band, so the campus earns the stamp. Simulated Sasria data.</figcaption></figure>
+      <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/scc-campus.webp" data-cap="Fig. C1 · Check a campus: UJ Soweto Campus, expected R129m, actual R31.8m, certificate stamp awarded. Sasria data, simulated."><img src="assets/img/scc-campus.webp" width="1600" height="1000" alt="Demo tab Check a campus: a photo of Soweto Campus, actual damage R31.8m below its luck range, expected damage R129m, and a certified stamp" loading="lazy"></button><figcaption><b>Fig. C1</b> Check a campus. The diamond (actual damage) sits below the green luck band, so the campus earns the stamp. Simulated Sasria data.</figcaption></figure>
       <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/scc-rebate.webp" data-cap="Fig. C2 · Group rebate: the certified group at 64% of expected damage, the rest at 132%. Sasria data, simulated."><img src="assets/img/scc-rebate.webp" width="1600" height="1000" alt="Demo tab Group rebate with a rebate slider, the certified pool at 64% of expected damage and other campuses at 132%, and a chart of luck ranges by group size" loading="lazy"></button><figcaption><b>Fig. C2</b> The group rebate, with a slider for the rebate share and the luck range shrinking as campuses are judged together.</figcaption></figure>
       <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/scc-reader.webp" data-cap="Fig. C3 · Freedom check: Model 1 reads a peaceful report at a 29% chance of violence."><img src="assets/img/scc-reader.webp" width="1600" height="1000" alt="Demo tab Freedom check: Model 1 scores a peaceful protest report at 29 percent chance of violence and highlights the words behind the score" loading="lazy"></button><figcaption><b>Fig. C3</b> Freedom check. Model 1 runs in the browser: a peaceful report reads as peaceful, so it never counts against a campus.</figcaption></figure>
       <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/dirisa-1st-place-2026.webp" data-cap="Fig. C4 · Team Eduvators receiving 1st place in the Technical Challenge, DIRISA Student Datathon Challenge 2026"><img src="assets/img/dirisa-1st-place-2026.webp" width="906" height="683" alt="Team Eduvators on stage holding a R30,000 cheque for 1st place in the Technical Challenge at the DIRISA Student Datathon Challenge 2026" loading="lazy"></button><figcaption><b>Fig. C4</b> Team Eduvators receiving first place in the Technical Challenge at the DIRISA Student Datathon Challenge 2026.</figcaption></figure>
@@ -1411,11 +1434,133 @@ dialog.lightbox .lb-img.paper{background:var(--paper)}
     <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>Poisson and Gamma GLMs</li><li>Matplotlib</li><li>Jupyter</li><li>JavaScript</li><li>HTML and CSS</li><li>GitHub Pages</li></ul>
   </div></section>
 
+  <a class="next" href="#finsight" style="--n:var(--c-fin)"><span class="label">Next system · EXP-07</span><strong>FINSIGHT</strong><span class="arrow" aria-hidden="true" style="font-size:2rem">→</span></a>
+</article>
+
+<article class="dossier wrap" data-view="finsight" id="finsight" style="--c:var(--c-fin)" aria-labelledby="f-title">
+  <header class="d-head">
+    <a class="back" href="#systems" data-back><span class="arrow" aria-hidden="true">←</span> All systems</a>
+    <div class="nb">
+      <p class="margin"><b>EXP-07</b>Personal finance<br>Dec 2026<br><br>Status:<br>live, statements<br>read on device</p>
+      <div class="main">
+        <h1 class="d-title" id="f-title">FINSIGHT</h1>
+        <p class="d-sub">Upload a South African bank statement and see where the money went, what repeats, and whether it will last until payday. The statement is read in your own browser and never uploaded.</p>
+        <div class="d-actions">
+          <a class="btn primary" href="https://don4chnge.github.io/finsight/" target="_blank" rel="noopener">Open FINSIGHT ↗</a>
+          <a class="btn" href="https://github.com/Don4chnge/finsight" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        </div>
+        <dl class="d-facts">
+          <div><dt>My role</dt><dd>Rebuilt alone: new service, interface, categories, model and forecasts. It began as a third-year group project (ITDPA3-34); the PDF reading method and training-data preparation come from that project</dd></div>
+          <div><dt>Type</dt><dd>FastAPI service and a static web app that runs the same Python in the browser (Pyodide)</dd></div>
+          <div><dt>Data</dt><dd>Generated South African statements for testing, one real Absa statement checked, and a model trained on 88,223 relabelled card transactions</dd></div>
+          <div><dt>Quality</dt><dd>72 automated tests, run with every publish; model trust checked by Valorian Intelligence</dd></div>
+        </dl>
+        <div class="d-results" style="--n:4">
+          <div><b>1,341/1,341</b><span>transactions read correctly from 30 test statements in 3 layouts</span></div>
+          <div><b>90.9%</b><span>of payments put in the right category, rules and model together</span></div>
+          <div><b>142/142</b><span>edited statements caught, with no false alarms on 36 untouched ones</span></div>
+          <div><b>~95%</b><span>of hidden month-end balances inside the payday forecast’s likely range</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="d-sec nb" aria-labelledby="f-why"><p class="margin"><b>01</b>Why I built it</p><div class="main">
+    <h2 id="f-why">Why I built it</h2>
+    <div class="prose">
+      <p>A bank statement records everything about where your money goes, but it is a long PDF of codes like “POS PURCHASE SETTLEMENT CARD NO. 4521”. Most people never read it, so price increases, forgotten subscriptions and debit orders they never agreed to go unnoticed.</p>
+      <p>Budgeting apps usually want your banking login. I wanted the opposite: drop in the PDF you already have, get clear answers, and know that the statement never leaves your device.</p>
+    </div>
+    <div class="callout"><p>FINSIGHT is also Valorian Intelligence’s first real user. Running Valorian on FINSIGHT’s model exposed a bug in Valorian, which I then fixed in Valorian 0.7.0.</p></div>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="f-plain"><p class="margin"><b>02</b>In plain English</p><div class="main">
+    <h2 id="f-plain">What it does, in plain English</h2>
+    <ul class="bullets">
+      <li><b>Reads the statement</b> and checks every amount against the running balance, so a misread line shows up straight away.</li>
+      <li><b>Sorts every payment</b> into 15 categories. Well-known South African payees are matched by rules; a trained model estimates the rest and flags anything it is unsure about. Fix one payment and every payment to that payee follows.</li>
+      <li><b>Finds commitments</b>: monthly payments, the next date they are due, and price increases.</li>
+      <li><b>Forecasts payday</b>: whether the money should last, as a likely range, and how much is safe to spend each day.</li>
+      <li><b>Watches debit orders</b>: new payees, double debits and sharp increases, with a ready-written dispute message for the bank. These are questions to check, not findings of fraud.</li>
+      <li><b>Checks the PDF itself</b> for signs it was edited: balances that don’t follow, odd fonts, hidden text and editing software. It cannot prove a statement is genuine.</li>
+    </ul>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="f-try"><p class="margin"><b>03</b>Try it yourself</p><div class="main">
+    <h2 id="f-try">Try it yourself</h2>
+    <div class="bench" data-demo="finsight">
+      <div class="bench-bar"><p class="label live"><span class="dot" aria-hidden="true"></span>FINSIGHT’s payee rules · running in your browser</p></div>
+      <div class="bench-body">
+        <label class="label" for="fin-in" style="display:block;margin-bottom:.6rem">Type a line from a bank statement</label>
+        <input id="fin-in" class="fin-in" type="text" autocomplete="off" spellcheck="false" value="POS PURCHASE SETTLEMENT CARD NO. 4521 CHECKERS SANDTON (EFFECTIVE 02/09/2026)">
+        <div class="fin-chips" role="group" aria-label="Examples"></div>
+        <div class="readout-row" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="label" style="margin:2.5rem 0 1rem">Use the live app</p>
+    <ol class="steps">
+      <li><p>Open <a class="link" href="https://don4chnge.github.io/finsight/" target="_blank" rel="noopener">FINSIGHT</a>. The first time you upload, your browser downloads about 18 MB so it can read statements itself.</p></li>
+      <li><p>No statement to hand? Choose <b>Open the demo account</b> for three months of made-up payments.</p></li>
+      <li><p><b>Overview</b> shows money in and out, your balance through the month and where the money went. Press <b>Replay the month</b> to watch it day by day.</p></li>
+      <li><p><b>Commitments</b> lists what repeats, when it is due next and the debit orders worth checking.</p></li>
+      <li><p><b>Payday</b> shows whether the money should last and how much is safe to spend each day. <b>Budget</b> lets you set limits per category.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="f-arch"><p class="margin"><b>04</b>Architecture</p><div class="main">
+    <h2 id="f-arch">Architecture</h2>
+    <p class="section-intro" style="font-size:var(--step-0)">How the parts fit together. Select any box to see what it does in plain words.</p>
+  </div>
+  <div class="arch" data-arch="finsight"></div></section>
+
+  <section class="d-sec nb" aria-labelledby="f-how"><p class="margin"><b>05</b>Technical<br>implementation</p><div class="main">
+    <h2 id="f-how">How it works</h2>
+    <ul class="bullets">
+      <li><b>Layout-free PDF reading:</b> finds the transaction table by the position of its columns, with no bank-specific code, then confirms each amount against the running balance.</li>
+      <li><b>Rules first, then a model:</b> 119 ordered rules for South African payees (fuel before supermarkets, delivery apps before restaurants), then TF-IDF and logistic regression for everything else. Below 40% confidence a payment stays in Other for the user to sort.</li>
+      <li><b>Private by design:</b> the model file holds hashes of words instead of the words, and uses no word pairs, because the training data contains personal names. It runs with NumPy alone.</li>
+      <li><b>Runs on the visitor’s device:</b> the same Python runs inside the browser through Pyodide in a web worker. Budgets and corrections are saved only in the browser.</li>
+      <li><b>Checks its own model:</b> a saved Valorian <code>ReferenceProfile</code> compares each upload with what the model learned, and says when payments look unfamiliar or when there are too few to judge.</li>
+      <li><b>Forecasts with honest ranges:</b> the payday forecast was checked by hiding the last month of 300 invented histories. Typical error was about R1,200 with two months of history and R1,600 with one.</li>
+      <li><b>Published by CI:</b> a GitHub Actions workflow builds the browser files, runs the tests and publishes to GitHub Pages on every push.</li>
+    </ul>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="f-res"><p class="margin"><b>06</b>Results and<br>evidence</p><div class="main">
+    <h2 id="f-res">Results and evidence</h2>
+    <div class="tbl-wrap"><table>
+      <caption class="vh">How accurate FINSIGHT is</caption>
+      <thead><tr><th>What was measured</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Transactions read correctly (date and amount), 30 generated statements in 3 layouts</td><td class="band healthy">1,341 of 1,341</td></tr>
+        <tr class="hl"><td>Right category, generated SA statements, rules and model together</td><td class="band healthy">90.9% of 1,078</td></tr>
+        <tr><td>Right category, model alone</td><td>80.1% of 473</td></tr>
+        <tr><td>Model mistakes flagged for the user to check</td><td>75.5%</td></tr>
+        <tr><td>Model accuracy on descriptions never seen in training</td><td>87.2%</td></tr>
+        <tr><td>Statement check: untouched statements raised / edited copies caught</td><td class="band healthy">0 of 36 / 142 of 142</td></tr>
+      </tbody></table></div>
+    <div class="figs" style="margin-top:2.5rem">
+      <figure class="fig wide"><button class="img" type="button" data-lightbox="assets/img/finsight-payday.webp" data-cap="Fig. F1 · Payday: the money should last until 1 November, with a likely range and a safe daily spend. Demo account, made-up payments."><img src="assets/img/finsight-payday.webp" width="1440" height="900" alt="FINSIGHT Payday view: expected R14,043.98 the day before payday, likely R9,349 to R17,441, R815.37 safe to spend each day, and a balance chart with a shaded likely range" loading="lazy"></button><figcaption><b>Fig. F1</b> Payday forecast on the demo account: a most-likely balance with a shaded likely range, and a safe daily spend.</figcaption></figure>
+      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/finsight-commitments.webp" data-cap="Fig. F2 · Commitments and the debit order watch, with a dispute message ready to send. Demo account."><img src="assets/img/finsight-commitments.webp" width="1440" height="900" alt="FINSIGHT Commitments view with a debit order watch flagging a new R99 payee and a table of expected monthly payments" loading="lazy"></button><figcaption><b>Fig. F2</b> The debit order watch flags a new R99 payee and offers a dispute message.</figcaption></figure>
+      <figure class="fig"><button class="img" type="button" data-lightbox="assets/img/finsight-dashboard.webp" data-cap="Fig. F3 · Overview: balance through three months and money in and out by month. Demo account."><img src="assets/img/finsight-dashboard.webp" width="1366" height="805" alt="FINSIGHT Overview with closing balance, money in and out, an account balance chart and a month-by-month bar chart" loading="lazy"></button><figcaption><b>Fig. F3</b> The overview: balance through the months, and money in and out.</figcaption></figure>
+    </div>
+    <ul class="bullets" style="margin-top:2.5rem">
+      <li><b>Honest limits:</b> the test statements were generated, not issued by banks, and some rules were improved after looking at mistakes on them, so a fresh set would score a little lower. One real Absa statement was read in full; other banks are untested.</li>
+      <li><b>The model knows little about local payees:</b> it was trained on US card transactions relabelled with South African shop names, which is why the rules come first. Its weakest category is Transport (F1 about 0.5).</li>
+      <li><b>The statement check stops simple edits only:</b> a careful forgery with matching fonts and recalculated balances would pass. Scanned statements are not supported. It is not financial advice.</li>
+    </ul>
+  </div></section>
+
+  <section class="d-sec nb" aria-labelledby="f-stack"><p class="margin"><b>07</b>Built with</p><div class="main">
+    <h2 id="f-stack">Built with</h2>
+    <ul class="tags"><li>Python</li><li>FastAPI</li><li>NumPy</li><li>pandas</li><li>scikit-learn (training)</li><li>pdfplumber</li><li>Pyodide</li><li>Valorian Intelligence</li><li>JavaScript</li><li>HTML and CSS</li><li>pytest</li><li>GitHub Actions</li><li>GitHub Pages</li></ul>
+  </div></section>
+
   <a class="next" href="#valorian" style="--n:var(--c-valorian)"><span class="label">Back to the start · EXP-01</span><strong>Valorian Intelligence</strong><span class="arrow" aria-hidden="true" style="font-size:2rem">→</span></a>
 </article>
 
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate. Visits are counted without cookies or personal data.</span><span>Last updated 12 December 2026</span></div></footer>
+<footer class="foot"><div class="wrap"><span>© 2026 Thabang Manyama · Johannesburg</span><span>Hand-built in HTML, CSS and JavaScript. Every figure comes from a project repository, the CV or a certificate. Visits are counted without cookies or personal data.</span><span>Last updated 13 December 2026</span></div></footer>
 <script>
 (() => {
 "use strict";
@@ -1466,7 +1611,19 @@ const CRI_FACTORS = [["on_time_rate","On-time contribution rate",35],["consisten
 
 const SCC = {"1":[0.134,2.374,55.8],"5":[0.526,1.537,35.8],"10":[0.664,1.365,26.9],"20":[0.76,1.254,17.7],"40":[0.827,1.18,9.1],"120":[0.899,1.101,0.9]};
 
+const FIN_RULES = [[null,"\\b(account|admin|service|monthly|card|transaction|notification|atm) fees?\\b|\\bfee[- ]with|\\bbank charges?\\b|\\boverdraft (fee|interest)|\\bdebit interest\\b","Bank fees"],[null,"\\b(fuel|petrol|diesel|filling station)\\b","Transport"],["Uber Eats","\\buber ?eats\\b","Eating out"],["Mr D","\\bmr ?d( food)?\\b","Eating out"],["Checkers Sixty60","\\bsixty ?60\\b","Groceries"],[null,"\\b(rent|rental|bond repayment|home ?loan|levy|levies|body corporate|propert(y|ies)|estates?|lettings?)\\b(?!.*\\b(car|vehicle)\\b)","Housing"],["OUTsurance","\\boutsurance\\b","Insurance"],["Discovery Insure","\\bdiscovery insure\\b","Insurance"],["Discovery Life","\\bdiscovery life\\b","Insurance"],["Santam","\\bsantam\\b","Insurance"],["King Price","\\bking ?price\\b","Insurance"],["MiWay","\\bmiway\\b","Insurance"],["Old Mutual","\\bold ?mutual\\b","Insurance"],["Sanlam","\\bsanlam\\b","Insurance"],["Hollard","\\bhollard\\b","Insurance"],["AVBOB","\\bavbob\\b","Insurance"],[null,"\\b(insurance|assurance|funeral (plan|cover|policy))\\b","Insurance"],["Discovery Health","\\bdiscovery (health|med)","Health & fitness"],["Bonitas","\\bbonitas\\b","Health & fitness"],["Momentum Health","\\bmomentum health\\b","Health & fitness"],["Dis-Chem","\\bdis[- ]?chem\\b","Health & fitness"],["Clicks","\\bclicks\\b","Health & fitness"],["Virgin Active","\\bvirgin ?active\\b","Health & fitness"],["Planet Fitness","\\bplanet ?fitness\\b","Health & fitness"],["Netcare","\\bnetcare\\b","Health & fitness"],["Mediclinic","\\bmedi ?clinic\\b","Health & fitness"],["Ampath","\\bampath\\b","Health & fitness"],["Lancet Laboratories","\\blancet\\b","Health & fitness"],[null,"\\b(pharmacy|apteek|dentist|dental|medical aid|optometrist|orthodontics?|orthodontist|orthodontic|hospital|clinic|gym)\\b","Health & fitness"],["MFC Vehicle Finance","\\bmfc\\b","Loans & credit"],["WesBank","\\bwesbank\\b","Loans & credit"],["Capfin","\\bcapfin\\b","Loans & credit"],["African Bank","\\bafrican bank\\b","Loans & credit"],[null,"\\b(vehicle finance|car finance|loan repayment|personal loan|credit card payment)\\b","Loans & credit"],["Vodacom","\\bvodacom\\b","Utilities & airtime"],["MTN","\\bmtn\\b","Utilities & airtime"],["Cell C","\\bcell ?c\\b","Utilities & airtime"],["Telkom","\\btelkom\\b","Utilities & airtime"],["Rain","\\brain (mobile|internet|networks?|5g)\\b","Utilities & airtime"],["Afrihost","\\bafrihost\\b","Utilities & airtime"],["Vumatel","\\bvuma(tel)?\\b","Utilities & airtime"],["Eskom","\\beskom\\b","Utilities & airtime"],["City of Johannesburg","\\bcity of (joburg|johannesburg)\\b","Utilities & airtime"],["City of Tshwane","\\bcity (of )?tshwane\\b","Utilities & airtime"],["City of Cape Town","\\bcity of cape ?town\\b","Utilities & airtime"],["eThekwini Municipality","\\bethekwini\\b","Utilities & airtime"],["Egoli Gas","\\begoli gas\\b","Utilities & airtime"],[null,"\\b(municipality|electricity|prepaid|airtime|data bundle|cell ?phone|fibre|rates (and |& )?taxes)\\b","Utilities & airtime"],["Netflix","\\bnetflix\\b","Entertainment"],["Showmax","\\bshowmax\\b","Entertainment"],["DStv","\\b(dstv|multichoice)\\b","Entertainment"],["Spotify","\\bspotify\\b","Entertainment"],["YouTube Premium","\\byoutube\\b","Entertainment"],["Amazon Prime","\\bamazon prime\\b|\\bprime video\\b","Entertainment"],["Apple Music","\\bapple music\\b","Entertainment"],["Disney+","\\bdisney ?(\\+|plus)","Entertainment"],["Ster-Kinekor","\\bster[- ]?kinekor\\b","Entertainment"],["Nu Metro","\\bnu ?metro\\b","Entertainment"],["PlayStation","\\bplaystation\\b","Entertainment"],["Steam","\\bsteam ?(games|purchase|powered)\\b","Entertainment"],["Computicket","\\bcomputicket\\b","Entertainment"],["Eduvos","\\beduvos\\b","Education"],["UNISA","\\bunisa\\b","Education"],["NSFAS","\\bnsfas\\b","Education"],[null,"\\b(tuition|school fees|university|college|creche|pre ?school)\\b","Education"],["Woolworths Food","\\bwoolworths food\\b","Groceries"],["Woolworths","\\bwoolworths\\b","Groceries"],["Pick n Pay Clothing","\\bpick ?n ?pay clothing\\b","Shopping"],["Pick n Pay","\\bpick ?n ?pay\\b|\\bpnp\\b","Groceries"],["Shoprite","\\bshoprite\\b","Groceries"],["Checkers","\\bcheckers\\b","Groceries"],["SPAR","\\b(super)?spar\\b","Groceries"],["Food Lover's Market","\\bfood lover'?s\\b","Groceries"],["Boxer","\\bboxer\\b","Groceries"],["Usave","\\busave\\b","Groceries"],["Uber","\\buber\\b","Transport"],["Bolt","\\bbolt\\b","Transport"],["Shell","\\bshell\\b","Transport"],["Engen","\\bengen\\b","Transport"],["Sasol","\\bsasol\\b","Transport"],["BP","\\bbp\\b","Transport"],["Astron Energy","\\b(astron|caltex)\\b","Transport"],["TotalEnergies","\\btotal ?energies\\b|\\btotal (garage|service)","Transport"],["Gautrain","\\bgautrain\\b","Transport"],["SANRAL e-toll","\\b(sanral|e-?toll)\\b","Transport"],["FlySafair","\\bfly ?safair\\b","Transport"],["Tiger Wheel & Tyre","\\btiger wheel\\b","Transport"],[null,"\\b(parking|toll plaza)\\b","Transport"],["McDonald's","\\bmc ?donald'?s?\\b","Eating out"],["KFC","\\bkfc\\b","Eating out"],["Nando's","\\bnando'?s\\b","Eating out"],["Steers","\\bsteers\\b","Eating out"],["Debonairs Pizza","\\bdebonairs\\b","Eating out"],["Wimpy","\\bwimpy\\b","Eating out"],["Spur","\\bspur\\b","Eating out"],["Burger King","\\bburger king\\b","Eating out"],["Mugg & Bean","\\bmugg (and|&|n) bean\\b","Eating out"],["Ocean Basket","\\bocean basket\\b","Eating out"],["Roman's Pizza","\\broman'?s pizza\\b","Eating out"],["Chicken Licken","\\bchicken licken\\b","Eating out"],["Vida e Caffè","\\bvida e\\b","Eating out"],["Starbucks","\\bstarbucks\\b","Eating out"],["Takealot","\\btakealot\\b","Shopping"],["Amazon","\\bamazon\\b","Shopping"],["Shein","\\bshein\\b","Shopping"],["Temu","\\btemu\\b","Shopping"],["Superbalist","\\bsuperbalist\\b","Shopping"],["Edgars","\\bedgars\\b","Shopping"],["Ackermans","\\backermans\\b","Shopping"],["PEP","\\bpep (stores?|home|cell)\\b|^pep\\b","Shopping"],["Mr Price","\\bmr ?p(rice)?\\b","Shopping"],["Truworths","\\btruworths\\b","Shopping"],["Foschini","\\bfoschini\\b","Shopping"],["Game","\\bgame stores?\\b","Shopping"],["Makro","\\bmakro\\b","Shopping"],["Builders","\\bbuilders (warehouse|express)?\\b","Shopping"],["Incredible Connection","\\bincredible connection\\b","Shopping"],[null,"\\b(payshap|e-?wallet|send money|cash ?send|instant money|immediate payment)\\b","Sent to people"],[null,"\\b(atm|cash withdrawal|cardless cash)\\b","Cash withdrawals"]];
+
 const ARCH = {
+  finsight: { cols: ["INPUT","READ","UNDERSTAND","CHECK","OUTPUT"], nodes: [
+    {id:"pdf",c:0,l:"Bank statement PDF",s:"stays on the device",d:"The statement you already have. In the live app it is read inside your browser and never uploaded."},
+    {id:"extract",c:1,l:"Table reader",s:"columns by position",d:"Finds the transaction table by where its columns sit, with no bank-specific code, then checks every amount against the running balance."},
+    {id:"integrity",c:1,l:"Statement check",s:"0 of 36 · 142 of 142",d:"Looks for signs the PDF was edited: balances that don’t follow, odd fonts, hidden text and editing software. It cannot prove a statement is genuine."},
+    {id:"rules",c:2,l:"Payee rules",s:"119 SA payees and types",d:"Exact, explainable matches for well-known South African payees, checked in order: fuel before supermarkets, delivery apps before restaurants."},
+    {id:"model",c:2,l:"Category model",s:"TF-IDF + logistic regression",d:"Estimates the category of anything the rules don’t know. Below 40% confidence the payment stays in Other for you to sort."},
+    {id:"trust",c:3,l:"Valorian profile",s:"familiar or not",d:"Compares each upload with what the model learned, and says when payments look unfamiliar or when there are too few to judge."},
+    {id:"analysis",c:3,l:"Commitments + payday",s:"repeats, ranges, debit orders",d:"Finds monthly payments and price increases, forecasts the balance to payday as a likely range, and flags debit orders worth checking."},
+    {id:"app",c:4,l:"Dashboard",s:"5 views, month replay",d:"Overview, payments, commitments, payday and budget, in plain HTML, CSS and JavaScript. Budgets and corrections stay in the browser."}],
+    edges: [["pdf","extract"],["pdf","integrity"],["extract","rules"],["rules","model"],["model","trust"],["rules","analysis"],["model","analysis"],["integrity","app"],["trust","app"],["analysis","app"]] },
   scc: { cols: ["DATA","PREPARE","MODELS","CERTIFICATE","OUTPUT"], nodes: [
     {id:"iss",c:0,l:"ISS protest reports",s:"855 real, 2013–2014",d:"Real protest reports from the ISS Protest and Public Violence Monitor, used to teach Model 1 how a violent protest reads."},
     {id:"events",c:0,l:"Student protests",s:"47 real, 2015–2026",d:"Every student protest we could document, coded by the team from news and official statements, with a source link on each row."},
@@ -1474,7 +1631,7 @@ const ARCH = {
     {id:"clean",c:1,l:"Cleaning + checks",s:"21 rows removed, logged",d:"Duplicates and contradictions removed with a logged reason for each, and every figure in the report rechecked against its source on 7 December."},
     {id:"m1",c:2,l:"Model 1 · labeller",s:"81% · ROC-AUC 0.88",d:"TF-IDF and logistic regression. Reads a protest report and gives the chance it describes violence, tested on 171 reports it never saw."},
     {id:"m2",c:2,l:"Model 2 · escalation",s:"p = 0.41, no prediction",d:"Tried to predict which protest turns violent from its causes. It couldn’t, which is why the certificate rewards prevention instead."},
-    {id:"m3",c:2,l:"Model 3 · damage target",s:"two-part GLM",d:"How many claims times how big, from things a campus cannot control. The fair damage target for every campus, with a luck range."},
+    {id:"m3",c:2,l:"Model 3 · damage target",s:"two-part GLM",d:"How many claims times how big, from campus size, funding delays, poverty, building value and past claims. The fair damage target for every campus, with a luck range."},
     {id:"measures",c:3,l:"Five measures",s:"one per finding",d:"Answer complaints in 14 days, mediate first, publish payment dates, name march leaders and train marshals, talk about the cost of damage."},
     {id:"rebate",c:3,l:"Group rebate",s:"judge 40 campuses, share 25%",d:"Sasria compares the certified group’s claims with Model 3’s target and pays 25% of the saving into an SRC and management fund."},
     {id:"demo",c:4,l:"Live demo",s:"5 tabs, Model 1 in-browser",d:"Check a campus, the group rebate, the freedom check and who pays, on one web page anyone can open."},
@@ -1603,7 +1760,7 @@ window.addEventListener("hashchange", route);
 (function visits() {
   const NTFY = "https://ntfy.sh/tm-folio-85b48640f8d3f06abb7c";
   const GC_CODE = "";            // GoatCounter site code, e.g. "thabang"; empty keeps the counter off
-  const NAMES = { valorian: "Valorian Intelligence", ubufakazi: "Ubufakazi", "hung-council-watch": "Hung Council Watch", "load-shedding": "Load Shedding", "stokvel-credit-passport": "Stokvel Credit Passport", "safe-campus-certificate": "Safe Campus Certificate" };
+  const NAMES = { valorian: "Valorian Intelligence", ubufakazi: "Ubufakazi", "hung-council-watch": "Hung Council Watch", "load-shedding": "Load Shedding", "stokvel-credit-passport": "Stokvel Credit Passport", "safe-campus-certificate": "Safe Campus Certificate", finsight: "FINSIGHT" };
   const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
   const params = new URLSearchParams(location.search);
   let me = false;
@@ -2011,6 +2168,32 @@ function bandColor(band) { return band === "healthy" ? css("--signal") : band ==
   }
   seg(host, s => { key = s; render(); });
   render(); onResize(chartHost, render);
+})();
+
+/* FINSIGHT: the real payee rules, run in the browser */
+(function finDemo() {
+  const host = $('[data-demo="finsight"]'); if (!host) return;
+  const input = $("#fin-in", host), chips = $(".fin-chips", host), out = $(".readout-row", host);
+  const RULES = FIN_RULES.map(([n, rx, c]) => [n, new RegExp(rx, "i"), c]);
+  const WRAP = /\(effective \d{1,2}\/\d{1,2}\/\d{4}\)|\bcard no\.? ?[\dx*]+/gi;
+  const ABSA = /^((?:pos|overseas) purchase|cashsend digital|digital transf \w+|payshap ext \w+|transaction fee|immediate trf \w+|atm withdrawal) (?:settlement|headoffice)\b/i;
+  const tidy = t => t.replace(WRAP, " ").replace(ABSA, "$1").replace(/\s+/g, " ").trim();
+  const EX = ["POS PURCHASE SETTLEMENT CARD NO. 4521 CHECKERS SANDTON (EFFECTIVE 02/09/2026)", "DEBIT ORDER DISCOVERY HEALTH MEDICAL SCHEME", "VODACOM PREPAID AIRTIME", "PAYSHAP TO THANDI M", "ENGEN FUEL N1 MIDRAND", "UBER EATS JOHANNESBURG", "Mama Joe's Shisa Nyama"];
+  const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  EX.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t.length > 34 ? t.slice(0, 32) + "…" : t; b.title = t; b.addEventListener("click", () => { input.value = t; run(); }); chips.appendChild(b); });
+  function run() {
+    const raw = input.value.slice(0, 200), t = tidy(raw);
+    if (!t) { out.innerHTML = `<span style="color:var(--muted)">Type a statement line to see how FINSIGHT sorts it.</span>`; return; }
+    let hit = null;
+    for (const [n, rx, c] of RULES) { const m = rx.exec(t); if (m) { hit = [n, c, m[0].trim()]; break; } }
+    if (hit) {
+      const [n, c, m] = hit;
+      out.innerHTML = `<span>Category <b style="color:var(--c-fin)">${esc(c)}</b></span><span>Payee <b>${esc(n || "kept as printed")}</b></span><span>Matched <b>“${esc(m)}”</b></span><span style="flex-basis:100%;color:var(--muted)">A rule matched, so the answer is exact and explainable. ${t !== raw.replace(/\s+/g, " ").trim() ? `Bank wording was removed first: “${esc(t)}”.` : ""}</span>`;
+    } else {
+      out.innerHTML = `<span>Category <b style="color:var(--warn)">no rule</b></span><span style="flex-basis:100%;color:var(--ink)">None of the 119 rules knows this payee. In FINSIGHT the trained model estimates the category, and if it is less than 40% sure the payment stays in Other for you to sort.</span>`;
+    }
+  }
+  input.addEventListener("input", run); run();
 })();
 
 /* =========================================================
