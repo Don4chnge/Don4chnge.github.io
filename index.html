@@ -1774,19 +1774,21 @@ window.addEventListener("hashchange", route);
   const device = matchMedia("(pointer:coarse)").matches ? "phone or tablet" : "computer";
 
   function alertPhone(title, body, tags) {
-    if (!ref || me || bot) return;
+    if (me || bot) return;
     const q = new URLSearchParams({ title, tags });
     fetch(`${NTFY}?${q}`, { method: "POST", body, mode: "no-cors", keepalive: true }).catch(() => {});
   }
-  if (ref && !store("tm-alerted")) {
+  const who = ref ? `your "${ref}" link` : "someone";
+  if (!store("tm-alerted")) {
     store("tm-alerted", "1");
-    alertPhone(`Portfolio opened: ${ref}`, `Your "${ref}" link was opened on a ${device}${from ? `, coming from ${from}` : ""}.`, "eyes");
+    const src = from ? `, coming from ${from}` : ", with no referring site (typed, a CV link or an app)";
+    alertPhone(ref ? `Portfolio opened: ${ref}` : "Someone is viewing your portfolio", `${ref ? `Your "${ref}" link was opened` : "A visitor arrived"} on a ${device}${src}.`, ref ? "eyes,star" : "eyes");
   }
   function onView() {
     const id = decodeURIComponent(location.hash.slice(1));
     if (NAMES[id] && !store(`tm-seen-${id}`)) {
       store(`tm-seen-${id}`, "1");
-      alertPhone(`${ref}: reading ${NAMES[id]}`, `Someone from your "${ref}" link opened the ${NAMES[id]} page.`, "mag");
+      alertPhone(`${ref || "Visitor"}: reading ${NAMES[id]}`, `${ref ? `Someone from your "${ref}" link` : "A visitor"} opened the ${NAMES[id]} page.`, "mag");
     }
     if (window.goatcounter && window.goatcounter.count && !me) {
       window.goatcounter.count({ path: location.pathname + (NAMES[id] ? `#${id}` : ""), title: NAMES[id] || document.title, referrer: ref ? `ref:${ref}` : (document.referrer || "") });
